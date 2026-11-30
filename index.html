@@ -1421,11 +1421,11 @@ window.addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.ret
 
 
 // ---------- RENCANA KUNJUNGAN (plan visit)
-let PLANS=null, planDay="today", PLEDIT=null;
+let PLANS=null, planDay="today", PLEDIT=null, PLANERR="";
 const addDays=(s,n)=>{ const d=new Date(s+"T00:00:00"); d.setDate(d.getDate()+n); return ymd(d); };
 const planSt=p=>p.realisasiId||p.status==="Terealisasi"?"Terealisasi":p.status==="Batal"?"Batal":p.tanggal<today()?"Terlewat":"Rencana";
 const isAdminRole=()=>ME&&ME.role==="Admin";
-async function loadPlans(){ if(!SESSION||!PERM.lapor) return; try{ PLANS=await api("apiPlans",SESSION)||[]; if(screen==="list") renderMine(); else { renderPlanAlert(); } planTick(true); }catch(e){ if(PLANS===null) PLANS=null; } }
+async function loadPlans(){ if(!SESSION||!PERM.lapor) return; try{ PLANS=await api("apiPlans",SESSION)||[]; PLANERR=""; if(screen==="list") renderMine(); else { renderPlanAlert(); } planTick(true); }catch(e){ PLANERR=/tidak dikenal/i.test(e.message)?"Server (Code.gs) masih versi lama sehingga fitur rencana kunjungan belum aktif. Minta admin memperbarui Code.gs, menjalankan setup, lalu Deploy → New version.":e.message; renderPlans(); } }
 function needPlanToday(){ return PLANS!==null&&!isAdminRole()&&!PLANS.some(p=>p.tanggal===today()); }
 function withPlan(fn){ if(needPlanToday()){ toast("Buat rencana kunjungan hari ini dulu."); openPlanForm(null,{need:true}); return; } fn(); }
 function upsertPlan(p){ if(!PLANS) PLANS=[]; const i=PLANS.findIndex(x=>x.id===p.id); if(i>=0) PLANS[i]=p; else PLANS.push(p); }
@@ -1446,7 +1446,7 @@ function planCard(p){ const st=planSt(p), t=today(), real=p.realisasiId?mine.fin
     ${act?`<div class="row-actions">${act}</div>`:""}${act.includes("data-pcancel")?`<div class="pcform" hidden><input placeholder="Alasan batal, mis. klien minta jadwal ulang" aria-label="Alasan batal"><button type="button" class="btn sm primary" data-pcok="${p.id}">Simpan</button></div>`:""}</article>`; }
 function renderPlans(){ if(!$("planList")) return; const t=today();
   document.querySelectorAll("#planSeg [data-pd]").forEach(b=>b.setAttribute("aria-selected",b.dataset.pd===planDay));
-  if(PLANS===null){ $("planList").innerHTML=`<div class="empty" style="padding:14px">Memuat rencana…</div>`; return; }
+  if(PLANS===null){ $("planList").innerHTML=PLANERR?`<div class="empty" style="padding:14px"><b>Rencana kunjungan belum bisa dimuat</b>${esc(PLANERR)}</div>`:`<div class="empty" style="padding:14px">Memuat rencana…</div>`; return; }
   const td=PLANS.filter(p=>p.tanggal===t), done=td.filter(p=>planSt(p)==="Terealisasi").length;
   $("planCount").textContent=td.length?`(hari ini ${done}/${td.length} terealisasi)`:"";
   const L=planDayList();
