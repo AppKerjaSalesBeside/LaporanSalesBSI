@@ -379,6 +379,28 @@ button.kpi:hover{border-color:var(--accent)}
 .zone-lay{background:var(--info-soft);border:1px solid var(--info)} .zone-lay .zdot{background:var(--info)} .zone-lay .sec{color:var(--info)}
 .pill.lay{background:var(--info-soft);color:var(--info)}
 .pill.barter{background:var(--warn-soft);color:var(--warn)}
+.zone-plan{background:var(--good-soft);border:1px solid var(--good)} .zone-plan .zdot{background:var(--good)} .zone-plan .sec{color:var(--good)}
+.planbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+.act.plan .pjam{font:600 13px var(--font-num);background:var(--sunken);border-radius:6px;padding:1px 6px;margin-right:4px}
+.pill.pst-Rencana{background:var(--accent-soft);color:var(--accent)}
+.pill.pst-Terealisasi{background:var(--good-soft);color:var(--good)}
+.pill.pst-Terlewat{background:var(--bad-soft);color:var(--bad)}
+.pill.pst-Batal{background:var(--sunken);color:var(--muted)}
+.pill.ptipe{background:var(--sunken);color:var(--fg)}
+.pcform{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pcform input{flex:1 1 200px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:500 14px var(--font-ui)}
+.planalert{background:var(--warn-soft);border:1px solid var(--warn);border-radius:var(--r);padding:12px 14px;margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+.planalert>b{color:var(--warn);font-size:14px}
+.planalert .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.planalert .r span{margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.planinfo{border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 14px}
+.planinfo.ok{background:var(--good-soft);color:var(--good)}
+.planinfo.off{background:var(--warn-soft);color:var(--warn)}
+.plsug{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.plsug .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.plsug .r span{margin-right:auto;min-width:0}
+.pbar{height:8px;border-radius:4px;background:var(--sunken);overflow:hidden;min-width:60px}
+.pbar i{display:block;height:100%;background:var(--good)}
 .zsearch{width:100%;margin:0 0 10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:500 14px var(--font-ui)}
 .act.flash{outline:2.5px solid var(--accent);outline-offset:2px}
 .gatebox{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:10px}
@@ -417,7 +439,7 @@ button.kpi:hover{border-color:var(--accent)}
     <button class="btn primary" type="submit" id="lgBtn">Masuk</button>
     <span class="msg err" id="lgMsg"></span>
     <span class="hint">Lupa PIN? Minta admin mengatur ulang PIN dari menu Pengaturan.</span>
-    <span class="hint" style="text-align:center;opacity:.7">Versi 2026.11.25-p</span>
+    <span class="hint" style="text-align:center;opacity:.7">Versi 2026.11.30-q</span>
   </form>
 </div>
 
@@ -425,7 +447,7 @@ button.kpi:hover{border-color:var(--accent)}
 <header class="bar"><div class="wrap">
   <div class="brand"><span class="logoplate"><img src="data:image/png;base64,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" alt="Berkah Sinergi Ide Group"></span><span class="brandtxt"><b>Laporan Sales</b><span>BERKAH SINERGI IDE</span></span></div>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" aria-selected="true" data-view="isi" id="tabIsi">Isi Laporan</button>
+    <button role="tab" aria-selected="true" data-view="isi" id="tabIsi">Isi Laporan<span class="tabbadge" id="planBadge" hidden></span></button>
     <button role="tab" aria-selected="false" data-view="tim" id="tabTim" hidden>Tim<span class="tabbadge" id="msgBadge" hidden></span></button>
     <button role="tab" aria-selected="false" data-view="rekap" id="tabRekap">Rekap Tim<span class="tabbadge" id="apprBadge" hidden></span></button>
   </div>
@@ -444,10 +466,17 @@ button.kpi:hover{border-color:var(--accent)}
   <section id="view-isi" hidden>
     <!-- LAYAR 1: daftar aktivitas -->
     <div id="scr-list">
+      <div id="planAlert" class="planalert" role="status" hidden></div>
       <div id="resume" class="resume" hidden></div>
       <div id="dupBox" class="dupbox" role="alert" hidden></div>
       <div class="listhead"><div><h1>Aktivitas saya</h1><p class="lede" style="margin:0">Satu aktivitas = satu prospek klien. Bisa berisi beberapa kunjungan sampai hasilnya <b>Diterima</b> atau <b>Ditolak</b>.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" id="newVisitBtn">+ Kunjungan baru</button><button class="btn" type="button" id="newLayBtn">+ Aktivitas layanan</button></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" id="newVisitBtn">+ Kunjungan baru</button><button class="btn" type="button" id="newLayBtn">+ Aktivitas layanan</button><button class="btn" type="button" id="newPlanBtn">+ Rencana kunjungan</button></div></div>
+      <section class="zone zone-plan" id="planZone">
+        <h2 class="sec"><span class="zdot"></span>Rencana kunjungan (plan visit) <span class="hint" id="planCount"></span></h2>
+        <div class="planbar"><div class="segtabs" role="tablist" id="planSeg"><button type="button" role="tab" data-pd="today" aria-selected="true">Hari ini</button><button type="button" role="tab" data-pd="tomorrow" aria-selected="false">Besok</button><button type="button" role="tab" data-pd="week" aria-selected="false">7 hari</button><button type="button" role="tab" data-pd="past" aria-selected="false">Riwayat</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="ntfBtn" hidden>Aktifkan notifikasi pengingat</button><button type="button" class="btn sm primary" id="addPlanBtn">+ Tambah rencana</button></div></div>
+        <div class="list" id="planList"></div>
+      </section>
       <div class="kpibox" id="myKpi"></div>
       <div class="kpis mystats" id="myStats"></div>
       <section class="zone zone-appr" id="apprZone" hidden>
@@ -503,10 +532,30 @@ button.kpi:hover{border-color:var(--accent)}
     </div>
 
     <!-- LAYAR 2: data klien + check-in -->
+    <div id="scr-plan" hidden>
+      <button class="back" type="button" data-back>← Kembali ke daftar</button>
+      <h1 id="plTitle">Rencana kunjungan</h1>
+      <div class="gatebox" id="plNeed" style="margin-bottom:14px" hidden><span><b>Buat rencana kunjungan hari ini dulu.</b> Sebelum memulai aktivitas, tulis klien yang akan kamu kunjungi hari ini. Kalau di lapangan ada perubahan, kamu tetap bisa mencatat kunjungan baru atau kunjungan ulang di luar rencana.</span></div>
+      <p class="lede" id="plLede">Tulis klien yang akan dikunjungi. Rencana ini dibandingkan dengan kunjungan yang benar-benar dilakukan (realisasi) di laporan supervisor &amp; admin.</p>
+      <div id="plSug"></div>
+      <form id="fPlan" novalidate><fieldset>
+        <legend><span class="step">1</span>Rencana</legend>
+        <label><span class="req">Tanggal kunjungan</span><input type="date" id="plTgl"></label>
+        <label>Perkiraan jam<input type="time" id="plJam"></label>
+        <label class="full"><span class="req">Klien yang akan dikunjungi</span><input id="plKlien" list="klienList" autocomplete="off" placeholder="Pilih klienmu atau tulis nama klien baru"></label>
+        <div class="full" id="plTipe"></div>
+        <label class="full">Alamat / lokasi<input id="plLokasi" placeholder="mis. Jl. Siliwangi 12, Cirebon"></label>
+        <label class="full">Tujuan kunjungan<textarea id="plTujuan" placeholder="mis. presentasi paket iklan, follow-up penawaran, antar kwitansi"></textarea></label>
+      </fieldset></form>
+      <p class="msg" id="plMsg"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn primary" type="button" id="plSave">Simpan rencana</button><button class="btn" type="button" id="plSaveMore">Simpan &amp; tambah lagi</button></div>
+    </div>
+
     <div id="scr-checkin" hidden>
       <button class="back" type="button" data-back>← Kembali ke daftar</button>
       <h1 id="ciTitle">Kunjungan baru</h1>
       <p class="lede" id="ciLede">Isi data klien, lalu ambil foto di lokasi untuk check-in.</p>
+      <div class="planinfo" id="ciPlan" hidden></div>
       <form id="fKlien" novalidate>
         <fieldset>
           <legend><span class="step">1</span>Sales &amp; klien</legend>
@@ -662,13 +711,18 @@ button.kpi:hover{border-color:var(--accent)}
       <div id="pmSum" class="pmsum"></div>
       <div class="list" id="pmList"></div>
     </div>
+    <div class="panel" id="planPanel"><h2>Rencana vs realisasi kunjungan <small>plan visit · periode mengikuti filter · rencana hari ini yang belum dikunjungi belum dihitung</small></h2>
+      <div class="mvsum" id="planSum"></div>
+      <div class="tbl"><table><thead><tr><th>Sales</th><th>Tim</th><th class="num">Rencana</th><th class="num">Terealisasi</th><th class="num">% realisasi</th><th class="num">Batal</th><th class="num">Terlewat</th><th class="num">Di luar rencana</th><th class="num">Total kunjungan</th><th class="num">% terencana</th><th></th></tr></thead><tbody id="planRows"></tbody></table></div>
+      <div id="planToday" style="margin-top:12px"></div>
+    </div>
     <div class="panel lay-panel" id="layPanel"><h2>Aktivitas layanan / client service <small>terpisah dari penjualan · periode mengikuti filter</small></h2>
       <div class="mvsum" id="laySum"></div>
       <div class="tbl"><table><thead><tr><th>Sales</th><th>Tim</th><th class="num">Aktivitas</th><th class="num">Total waktu</th><th class="num">Klien / pihak dilayani</th><th>Kegiatan terbanyak</th><th></th></tr></thead><tbody id="layRows"></tbody></table></div>
       <div id="layKeg" style="margin-top:12px"></div>
     </div>
     <div class="panel"><h2>Laporan per sales <small>untuk dicetak atau disimpan sebagai PDF</small></h2>
-      <div class="inline" style="margin-top:0"><label class="switch" style="font-weight:600">Jenis<select id="repType" style="width:auto"><option value="sales">Laporan penjualan (kinerja sales)</option><option value="lay">Laporan aktivitas layanan</option></select></label>
+      <div class="inline" style="margin-top:0"><label class="switch" style="font-weight:600">Jenis<select id="repType" style="width:auto"><option value="sales">Laporan penjualan (kinerja sales)</option><option value="lay">Laporan aktivitas layanan</option><option value="plan">Laporan rencana vs realisasi kunjungan</option></select></label>
         <label class="switch" style="font-weight:600">Sales<select id="repSales" style="width:auto"></select></label>
         <button class="btn primary" type="button" id="repBtn">Buat laporan</button>
         <span class="hint">Periode mengikuti filter di atas.</span></div></div>
@@ -798,7 +852,7 @@ button.kpi:hover{border-color:var(--accent)}
 <div class="toast" id="toast" hidden></div>
 <div class="lightbox" id="lightbox" hidden><img id="lbImg" alt="Foto"></div>
 <script>
-const APP_VERSION="2026.11.25-p";
+const APP_VERSION="2026.11.30-q";
 const PRODUK=["Event activation","Sponsorship event","Iklan media online","Iklan radio","Konten IG / TikTok","Aktivasi komunitas","Event services / produksi","Lainnya"];
 const STATUSES=[["Lead","var(--accent)","var(--accent-soft)","Perkenalan"],["Penawaran","var(--info)","var(--info-soft)","Penawaran dikirim"],["Negosiasi","var(--warn)","var(--warn-soft)","Tawar-menawar"],["Diterima","var(--good)","var(--good-soft)","Final · deal"],["Ditolak","var(--bad)","var(--bad-soft)","Final · tidak lanjut"]];
 const ADMIN_J="Administrasi pasca-deal", LAY_J="Layanan / client service";
@@ -837,8 +891,9 @@ const DEMO=(()=>{
   const PL=[["lapor","Isi laporan kunjungan"],["rekap","Lihat Rekap Tim"],["rekapSemua","Rekap semua tim (bukan hanya timnya sendiri)"],["hapusSemua","Hapus laporan milik siapa pun"],["aksesData","Buka Google Sheet & folder foto"],["kelolaUser","Kelola pengguna & otoritas"],["approveKlien","Setujui pengajuan klien ganda"],["approveDataKlien","Setujui ubah nama / hapus klien"]];
   let roles=[{name:"Admin",perms:Object.fromEntries(PK.map(k=>[k,true]))},{name:"Supervisor",perms:{lapor:true,rekap:true,approveKlien:true}},{name:"Sales",perms:{lapor:true}}];
   const users=[{id:"u-admin",username:"admin",nama:"Administrator",tim:"",role:"Admin",aktif:true,pin:"123456",lastLogin:null}];
-  const rows=[], files={}, APR=[], MSG=[]; let n=0; const nn=new Date();
+  const rows=[], files={}, APR=[], MSG=[], PLN=[]; let n=0; const nn=new Date();
   const d8=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const PSTART=d8(new Date());
   const KPI={periods:[{start:d8(new Date(nn.getFullYear(),nn.getMonth(),1)),end:d8(new Date(nn.getFullYear(),nn.getMonth()+1,0)),targets:{},unsaved:true}],active:0};
   const kpiActive=()=>{ KPI.periods.sort((a,b)=>b.start.localeCompare(a.start)); const t=d8(new Date()); const i=KPI.periods.findIndex(p=>p.start<=t&&t<=p.end); KPI.active=i<0?0:i; return KPI; };
   const salesU=()=>users.filter(u=>u.aktif&&u.role!=="Admin"&&(roles.find(r=>r.name===u.role)||{perms:{}}).perms.lapor);
@@ -882,6 +937,15 @@ const DEMO=(()=>{
       if(!rs.some(r=>r.name==="Admin")) throw new Error('Peran "Admin" tidak boleh dihapus.');
       const used=users.map(u=>u.role).filter(r=>!rs.some(x=>x.name===r)); if(used.length) throw new Error(`Peran "${used[0]}" masih dipakai pengguna. Pindahkan penggunanya dulu.`);
       roles=rs.map(r=>({name:r.name,perms:Object.fromEntries(PK.map(k=>[k,r.name==="Admin"||!!r.perms[k]]))})); return {users:users.map(pub),roles,perms:PL,kpi:KPI,counts:cnt()}; }),
+    apiPlans:t=>run(()=>{ const c=ctx(t); return PLN.filter(p=>p.userId===c.user.id); }),
+    apiSavePlan:(t,d)=>run(()=>{ const c=ctx(t); if(!c.perms.lapor) throw new Error("Kamu tidak punya izin untuk tindakan ini."); const td=d8(new Date());
+      if(!d.tanggal) throw new Error("Pilih tanggal rencana."); if(d.tanggal<td) throw new Error("Rencana hanya bisa dibuat untuk hari ini atau tanggal berikutnya."); if(!String(d.klien||"").trim()) throw new Error("Isi nama klien yang akan dikunjungi.");
+      let p=d.id?PLN.find(x=>x.id===d.id):null; if(p&&p.status!=="Rencana") throw new Error("Rencana ini tidak bisa diubah.");
+      if(PLN.some(x=>x.userId===c.user.id&&x.tanggal===d.tanggal&&x.status!=="Batal"&&(!p||x.id!==p.id)&&kk(x.klien)===kk(d.klien))) throw new Error("Klien ini sudah ada di rencanamu pada tanggal tersebut.");
+      if(!p){ p={id:fid(),createdAt:Date.now(),userId:c.user.id,status:"Rencana",realisasiId:"",realisasiAt:null,alasanBatal:""}; PLN.push(p); }
+      Object.assign(p,{tanggal:d.tanggal,jam:d.jam||"",klien:String(d.klien).trim(),lokasi:d.lokasi||"",tipe:d.tipe||"Klien baru",aktivitasId:d.aktivitasId||"",tujuan:d.tujuan||"",sales:c.user.nama,tim:c.user.tim||"",updatedAt:Date.now()}); return p; }),
+    apiCancelPlan:(t,id,a)=>run(()=>{ const c=ctx(t), p=PLN.find(x=>x.id===id&&x.userId===c.user.id); if(!p) throw new Error("Rencana tidak ditemukan."); if(p.status!=="Rencana") throw new Error("Rencana ini sudah "+p.status+"."); if(!String(a||"").trim()) throw new Error("Tulis alasan pembatalan."); p.status="Batal"; p.alasanBatal=a; return p; }),
+    apiDeletePlan:(t,id)=>run(()=>{ const c=ctx(t), i=PLN.findIndex(x=>x.id===id&&x.userId===c.user.id); if(i<0) throw new Error("Rencana tidak ditemukan."); if(PLN[i].realisasiId) throw new Error("Rencana yang sudah terealisasi tidak bisa dihapus."); if(PLN[i].tanggal<=d8(new Date())) throw new Error('Rencana hari ini atau yang sudah lewat tidak bisa dihapus. Gunakan "Batalkan" dan tulis alasannya.'); PLN.splice(i,1); return true; }),
     apiTeamClients:t=>run(()=>{ const c=ctx(t); if(!c.perms.lapor) throw new Error("Kamu tidak punya izin untuk tindakan ini."); const m={};
       rows.forEach(o=>{ if(o.jenis===LAY_J) return; (m[o.aktivitasId]??=[]).push(o); });
       return Object.values(m).map(rs=>{ rs.sort((a,b)=>a.kunjunganKe-b.kunjunganKe); const L=rs[rs.length-1], cl=rs.find(r=>r.hasilAt&&FINALS.includes(r.status)&&r.jenis!==ADMIN_J);
@@ -912,10 +976,14 @@ const DEMO=(()=>{
       else if(p.action==="hasil"){ if(!o.status) throw new Error("Pilih status penawaran."); if(o.jenis==="Telepon / WhatsApp"&&String(o.kontak||"").replace(/\D/g,"").length<8) throw new Error("Isi nomor Telepon / WhatsApp klien yang dihubungi."); if(visit&&!o.checkOut) throw new Error("Lakukan check-out dulu sebelum mengisi hasil."); o.hasilAt=now; }
       o.bukti=o.bukti.filter(x=>!(p.removeBukti||[]).includes(x)); ((p.photos&&p.photos.bukti)||[]).forEach(d=>{const id=fid(); files[id]=d; o.bukti.push(id);});
       o.visitStatus=o.hasilAt?"Selesai":o.checkOut?"Isi hasil":o.checkIn?"Di lokasi":"Draf";
-      o.statusAktivitas=lay?"Layanan":adm||(o.hasilAt&&FINALS.includes(o.status))?"Selesai":"Berjalan"; o.updatedAt=now; return o; }),
+      o.statusAktivitas=lay?"Layanan":adm||(o.hasilAt&&FINALS.includes(o.status))?"Selesai":"Berjalan"; o.updatedAt=now;
+      if(o.planId===undefined){ o.planId=""; if(!lay){ const cand=PLN.filter(x=>x.userId===c.user.id&&x.status==="Rencana"&&!x.realisasiId&&x.tanggal===o.tanggal);
+        const pl=cand.find(x=>p.planId&&x.id===p.planId)||cand.find(x=>x.aktivitasId&&x.aktivitasId===o.aktivitasId)||cand.find(x=>kk(x.klien)&&kk(x.klien)===kk(o.klien));
+        if(pl){ pl.status="Terealisasi"; pl.realisasiId=o.id; pl.realisasiAt=now; if(!pl.aktivitasId) pl.aktivitasId=o.aktivitasId; o.planId=pl.id; } } }
+      return o; }),
     apiMine:t=>run(()=>{ const c=ctx(t); return rows.filter(r=>r.userId===c.user.id); }),
     apiDashboard:t=>run(()=>{ const c=ctx(t); if(!c.perms.rekap) throw new Error("Kamu tidak punya izin untuk tindakan ini.");
-      return {kpi:KPI,sales:salesU().filter(u=>c.perms.rekapSemua||(u.tim||"")===(c.user.tim||"")).map(u=>({id:u.id,nama:u.nama,tim:u.tim||""})),rows:rows.filter(o=>scope(c,o)),scope:c.perms.rekapSemua?"Semua tim":"Tim "+(c.user.tim||"(tanpa tim)"),sheetUrl:c.perms.aksesData?"#":undefined,folderUrl:c.perms.aksesData?"#":undefined}; }),
+      return {kpi:KPI,sales:salesU().filter(u=>c.perms.rekapSemua||(u.tim||"")===(c.user.tim||"")).map(u=>({id:u.id,nama:u.nama,tim:u.tim||""})),rows:rows.filter(o=>scope(c,o)),plans:PLN.filter(o=>scope(c,o)),planStart:PSTART,scope:c.perms.rekapSemua?"Semua tim":"Tim "+(c.user.tim||"(tanpa tim)"),sheetUrl:c.perms.aksesData?"#":undefined,folderUrl:c.perms.aksesData?"#":undefined}; }),
     apiPhoto:(t,id)=>run(()=>{ const c=ctx(t); if(!rows.some(o=>scope(c,o)&&[o.checkIn&&o.checkIn.photoId,o.checkOut&&o.checkOut.photoId,...o.bukti].includes(id))) throw new Error("Tidak punya akses ke foto ini."); return files[id]; }),
     apiDeleteUser:(t,id,mode)=>run(()=>{ const c=ctx(t); if(!c.perms.kelolaUser) throw new Error("Kamu tidak punya izin untuk tindakan ini."); if(id===c.user.id) throw new Error("Kamu tidak bisa menghapus akunmu sendiri.");
       const i=users.findIndex(u=>u.id===id); if(i<0) throw new Error("Pengguna tidak ditemukan."); 
@@ -942,7 +1010,7 @@ const DEMO=(()=>{
     apiCheckKlien:(t,k,p,ex)=>run(()=>{ const c=ctx(t), acts=summ(), e=mt(acts,kk(k),pk(p),ex||"",c), nk=kk(k), seen=new Set(e.map(x=>x.aktivitasId));
       const l=nk.length>=5?acts.filter(a=>!seen.has(a.aktivitasId)&&a.aktivitasId!==ex&&a.userId!==c.user.id&&a.nk.length>=5&&(a.nk.includes(nk)||nk.includes(a.nk))).slice(0,5).map(a=>({aktivitasId:a.aktivitasId,klien:a.klien,sales:a.sales,tim:a.tim,status:a.status,tanggal:a.tanggal,by:"mirip",loose:true,mine:false})):[];
       return e.concat(l); }),
-    apiDelete:(t,id)=>run(()=>{ const c=ctx(t); const i=rows.findIndex(r=>r.id===id); if(i<0) return true; if(rows[i].userId!==c.user.id&&!c.perms.hapusSemua) throw new Error("Kamu tidak punya izin menghapus laporan ini."); rows.splice(i,1); return true; }),
+    apiDelete:(t,id)=>run(()=>{ const c=ctx(t); const i=rows.findIndex(r=>r.id===id); if(i<0) return true; if(rows[i].userId!==c.user.id&&!c.perms.hapusSemua) throw new Error("Kamu tidak punya izin menghapus laporan ini."); const rid=rows[i].id; rows.splice(i,1); PLN.filter(p=>p.realisasiId===rid).forEach(p=>{ p.status="Rencana"; p.realisasiId=""; p.realisasiAt=null; }); return true; }),
   };
 })();
 
@@ -983,8 +1051,8 @@ function enter(r){
   $("gearBtn").hidden=!PERM.kelolaUser;
   $("akunKv").innerHTML=`<dt>Versi aplikasi</dt><dd>${APP_VERSION}</dd><dt>Nama</dt><dd>${esc(ME.nama)}</dd><dt>Username</dt><dd>${esc(ME.username)}</dd><dt>Tim / area</dt><dd>${esc(ME.tim||"-")}</dd><dt>Peran</dt><dd>${esc(ME.role)}</dd>`;
   resetForm();
-  TC=[]; MSGS=[]; msgKf=""; $("tcList").innerHTML=""; $("msgList").innerHTML=""; setTimTab("klien"); msgBadge();
-  if(PERM.lapor){ api("apiMine",SESSION).then(rows=>{ mine=rows||[]; renderMine(); restoreDraft(); }).catch(()=>{}); setTimeout(loadMsgs,1500);
+  PLANS=null; planDay="today"; TC=[]; MSGS=[]; msgKf=""; $("tcList").innerHTML=""; $("msgList").innerHTML=""; setTimTab("klien"); msgBadge();
+  if(PERM.lapor){ api("apiMine",SESSION).then(rows=>{ mine=rows||[]; renderMine(); restoreDraft(); }).catch(()=>{}); setTimeout(loadMsgs,1500); loadPlans();
     api("apiTargets",SESSION).then(k=>{ MYKPI=k; homePer=null; donePer=null; renderMine(); }).catch(()=>{}); loadDups(); loadMyAppr(); }
   APPRS=[]; renderAppr(); loadAppr();
   show(PERM.lapor?"isi":PERM.rekap?"rekap":PERM.kelolaUser?"set":"akun");
@@ -1058,7 +1126,7 @@ $("produkChips").innerHTML=PRODUK.map(p=>`<label class="chip"><input type="check
 $("statusGrid").innerHTML=STATUSES.map(([s,c,bg,d])=>`<label class="stopt" style="--sc:${c};--scs:${bg}"><input type="radio" name="status" value="${s}"><span>${s}<small>${d}</small></span></label>`).join("");
 
 function showScreen(s){
-  screen=s; ["list","detail","klien","checkin","timer","hasil"].forEach(x=>$("scr-"+x).hidden=x!==s);
+  screen=s; ["list","detail","klien","plan","checkin","timer","hasil"].forEach(x=>$("scr-"+x).hidden=x!==s);
   $("savebar").hidden=!(s==="hasil"&&!$("view-isi").hidden); window.scrollTo(0,0);
   if(s==="timer") tick(); if(s==="list") renderMine();
 }
@@ -1195,7 +1263,7 @@ function bindClosedGate(el,a){ el.querySelectorAll("[data-cg]").forEach(b=>b.onc
   if(k==="reoffer") startReoffer(a); else if(k==="admin") startAdminVisit(a); else if(k==="back") resetForm(); else gotoDone(a); }); }
 function gotoDone(a){ dirty=false; resetForm(); donePer="all"; $("doneBox").open=true; $("qDone").value=a.latest.klien; renderMine();
   setTimeout(()=>{ const c=document.querySelector(`#doneList [data-act="${CSS.escape(a.id)}"]`); if(!c) return; c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("flash"); setTimeout(()=>c.classList.remove("flash"),2600); },60); }
-function renderCheckin(){
+function renderCheckin(){ renderPlanInfo();
   if(!cur) return;
   const visit=isVisitJ($("jenis").value), p=cur.pending.checkin, shot=$("inShot"), body=$("inBody");
   $("fsIn").querySelector("legend").lastChild.textContent=visit?"Check-in kedatangan":"Lanjut ke hasil";
@@ -1224,7 +1292,7 @@ async function doCheckin(){
   if(!cur.pending.checkin) return msg($("ciMsg"),"Ambil foto check-in dulu.","err");
   saving=true; $("doIn").disabled=true; msg($("ciMsg"),"Mengirim check-in…");
   try{
-    const res=await api("apiSave",SESSION,{id:null,aktivitasId:cur.aktivitasId,approvalId:cur.approvalId||null,action:"checkin",fields:r,geo:cur.pending.geoIn,photos:{checkin:cur.pending.checkin}});
+    const res=await api("apiSave",SESSION,{id:null,aktivitasId:cur.aktivitasId,approvalId:cur.approvalId||null,planId:cur.planId||null,action:"checkin",fields:r,geo:cur.pending.geoIn,photos:{checkin:cur.pending.checkin}});
     if(res.checkIn) photoCache.set(res.checkIn.photoId,cur.pending.checkin);
     loadDups(); if(cur.approvalId) loadMyAppr(); cur.row=res; cur.aktivitasId=res.aktivitasId; cur.kunjunganKe=res.kunjunganKe; cur.pending.checkin=null; dirty=false; upsertMine(res);
     clearDraft(); msg($("ciMsg"),""); toast("Check-in tercatat "+hm(res.checkIn.at)+". Timer kunjungan berjalan."); showScreen("timer"); renderTimer();
@@ -1337,7 +1405,7 @@ async function saveHasil(){
   saving=true; $("saveBtn").disabled=true; setMsg("Menyimpan ke Google Drive…");
   try{
     if(r.jenis===LAY_J){ r.status=""; }
-    const res=await api("apiSave",SESSION,{id:cur.row?cur.row.id:null,aktivitasId:cur.aktivitasId,approvalId:cur.approvalId||null,action:"hasil",fields:r,removeBukti:cur.removed,photos:{bukti:cur.pending.bukti.map(p=>p.data)}});
+    const res=await api("apiSave",SESSION,{id:cur.row?cur.row.id:null,aktivitasId:cur.aktivitasId,approvalId:cur.approvalId||null,planId:cur.planId||null,action:"hasil",fields:r,removeBukti:cur.removed,photos:{bukti:cur.pending.bukti.map(p=>p.data)}});
     res.bukti.filter(id=>!cur.bukti.includes(id)).forEach((id,i)=>cur.pending.bukti[i]&&photoCache.set(id,cur.pending.bukti[i].data));
     upsertMine(res); dirty=false; clearDraft();
     loadDups(); toast(res.jenis===LAY_J?`Laporan aktivitas layanan tersimpan`:FINAL.includes(res.status)?`Aktivitas ${res.klien} selesai: ${res.status}${res.barter==="Ya"?" (full barter)":""}`:`Hasil kunjungan ${res.klien} tersimpan`);
@@ -1348,8 +1416,186 @@ async function saveHasil(){
 $("saveBtn").onclick=saveHasil;
 $("barter").addEventListener("change",()=>{ dirty=true; renderFinalNote(); if($("barter").checked) $("barterKet").focus(); });
 $("newLayBtn").onclick=()=>{ const on=mine.find(r=>r.visitStatus==="Di lokasi"); if(on){ toast("Selesaikan dulu kunjungan ke "+on.klien+"."); return openRow(on); } startLayanan(); };
-$("newVisitBtn").onclick=()=>{ const on=mine.find(r=>r.visitStatus==="Di lokasi"); if(on){ toast("Selesaikan dulu kunjungan ke "+on.klien+" (belum check-out)."); return openRow(on); } startNew(); };
+$("newVisitBtn").onclick=()=>{ const on=mine.find(r=>r.visitStatus==="Di lokasi"); if(on){ toast("Selesaikan dulu kunjungan ke "+on.klien+" (belum check-out)."); return openRow(on); } withPlan(startNew); };
 window.addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValue=""; } });
+
+
+// ---------- RENCANA KUNJUNGAN (plan visit)
+let PLANS=null, planDay="today", PLEDIT=null;
+const addDays=(s,n)=>{ const d=new Date(s+"T00:00:00"); d.setDate(d.getDate()+n); return ymd(d); };
+const planSt=p=>p.realisasiId||p.status==="Terealisasi"?"Terealisasi":p.status==="Batal"?"Batal":p.tanggal<today()?"Terlewat":"Rencana";
+const isAdminRole=()=>ME&&ME.role==="Admin";
+async function loadPlans(){ if(!SESSION||!PERM.lapor) return; try{ PLANS=await api("apiPlans",SESSION)||[]; if(screen==="list") renderMine(); else { renderPlanAlert(); } planTick(true); }catch(e){ if(PLANS===null) PLANS=null; } }
+function needPlanToday(){ return PLANS!==null&&!isAdminRole()&&!PLANS.some(p=>p.tanggal===today()); }
+function withPlan(fn){ if(needPlanToday()){ toast("Buat rencana kunjungan hari ini dulu."); openPlanForm(null,{need:true}); return; } fn(); }
+function upsertPlan(p){ if(!PLANS) PLANS=[]; const i=PLANS.findIndex(x=>x.id===p.id); if(i>=0) PLANS[i]=p; else PLANS.push(p); }
+function planDayList(){ const t=today(), list=PLANS||[];
+  const f={today:p=>p.tanggal===t, tomorrow:p=>p.tanggal===addDays(t,1), week:p=>p.tanggal>t&&p.tanggal<=addDays(t,7), past:p=>p.tanggal<t}[planDay];
+  return list.filter(f).sort((a,b)=>planDay==="past"?(b.tanggal.localeCompare(a.tanggal)||(a.jam||"99").localeCompare(b.jam||"99")):(a.tanggal.localeCompare(b.tanggal)||(a.jam||"99").localeCompare(b.jam||"99"))); }
+function planCard(p){ const st=planSt(p), t=today(), real=p.realisasiId?mine.find(r=>r.id===p.realisasiId):null;
+  const lbl=st==="Rencana"&&p.tanggal===t?"Belum dikunjungi":st;
+  let act="";
+  if(st==="Rencana"&&p.tanggal===t) act=`<button type="button" class="btn sm primary" data-pgo="${p.id}">Mulai kunjungan</button><button type="button" class="btn sm" data-pedit="${p.id}">Ubah</button><button type="button" class="btn sm" data-pcancel="${p.id}">Batalkan</button>`;
+  else if(st==="Rencana") act=`<button type="button" class="btn sm" data-pedit="${p.id}">Ubah</button><button type="button" class="btn sm danger" data-pdel="${p.id}">Hapus</button>`;
+  else if(st==="Terlewat") act=`<button type="button" class="btn sm" data-pcancel="${p.id}">Tandai batal (isi alasan)</button>`;
+  return `<article class="act plan" data-plan="${p.id}"><div class="top"><span class="client">${p.jam?`<span class="pjam">${esc(p.jam)}</span>`:""}${esc(p.klien)}</span><span class="pill ptipe">${esc(p.tipe||"Klien baru")}</span><span class="pill pst-${st}">${lbl}</span></div>
+    <div class="meta">${fmtDate(p.tanggal)}${p.lokasi?" · "+esc(p.lokasi):""}</div>
+    ${p.tujuan?`<div class="meta" style="margin-top:4px;color:var(--fg)">Tujuan: ${esc(p.tujuan)}</div>`:""}
+    ${st==="Terealisasi"?`<div class="meta" style="margin-top:4px;color:var(--good)">Terealisasi${real&&real.checkIn?" · check-in "+hm(real.checkIn.at):p.realisasiAt?" · "+hm(p.realisasiAt):""}${real?" · "+esc(real.jenis||""):""}</div>`:""}
+    ${st==="Batal"?`<div class="meta" style="margin-top:4px">Alasan batal: ${esc(p.alasanBatal||"-")}</div>`:""}
+    ${act?`<div class="row-actions">${act}</div>`:""}${act.includes("data-pcancel")?`<div class="pcform" hidden><input placeholder="Alasan batal, mis. klien minta jadwal ulang" aria-label="Alasan batal"><button type="button" class="btn sm primary" data-pcok="${p.id}">Simpan</button></div>`:""}</article>`; }
+function renderPlans(){ if(!$("planList")) return; const t=today();
+  document.querySelectorAll("#planSeg [data-pd]").forEach(b=>b.setAttribute("aria-selected",b.dataset.pd===planDay));
+  if(PLANS===null){ $("planList").innerHTML=`<div class="empty" style="padding:14px">Memuat rencana…</div>`; return; }
+  const td=PLANS.filter(p=>p.tanggal===t), done=td.filter(p=>planSt(p)==="Terealisasi").length;
+  $("planCount").textContent=td.length?`(hari ini ${done}/${td.length} terealisasi)`:"";
+  const L=planDayList();
+  const emp={today:"Belum ada rencana kunjungan hari ini.",tomorrow:"Belum ada rencana kunjungan untuk besok.",week:"Belum ada rencana untuk 7 hari ke depan.",past:"Belum ada riwayat rencana."}[planDay];
+  $("planList").innerHTML=L.length?L.map(planCard).join(""):`<div class="empty" style="padding:16px"><b>${emp}</b>${planDay==="past"?"":"Tekan “+ Tambah rencana” untuk merencanakan klien yang akan dikunjungi."}</div>`;
+  $("ntfBtn").hidden=!("Notification" in window)||Notification.permission!=="default"; }
+document.querySelectorAll("#planSeg [data-pd]").forEach(b=>b.onclick=()=>{ planDay=b.dataset.pd; renderPlans(); });
+$("addPlanBtn").onclick=()=>openPlanForm(null,{tgl:planDay==="tomorrow"?addDays(today(),1):null});
+$("newPlanBtn").onclick=()=>openPlanForm(null,{});
+$("planList").addEventListener("click",async e=>{ const b=e.target.closest("button"); if(!b) return; const P=id=>(PLANS||[]).find(x=>x.id===id);
+  if(b.dataset.pgo){ const p=P(b.dataset.pgo); if(p) startFromPlan(p); }
+  else if(b.dataset.pedit){ const p=P(b.dataset.pedit); if(p) openPlanForm(p,{}); }
+  else if(b.dataset.pcancel){ const f=b.closest(".act").querySelector(".pcform"); f.hidden=!f.hidden; if(!f.hidden) f.querySelector("input").focus(); }
+  else if(b.dataset.pcok){ const inp=b.closest(".pcform").querySelector("input"), a=inp.value.trim(); if(!a){ inp.focus(); return toast("Tulis alasan pembatalan."); }
+    b.disabled=true; try{ upsertPlan(await api("apiCancelPlan",SESSION,b.dataset.pcok,a)); renderMine(); toast("Rencana dibatalkan"); }catch(err){ toast(err.message); b.disabled=false; } }
+  else if(b.dataset.pdel){ if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Yakin hapus?"; return; } b.disabled=true;
+    try{ await api("apiDeletePlan",SESSION,b.dataset.pdel); PLANS=PLANS.filter(x=>x.id!==b.dataset.pdel); renderMine(); toast("Rencana dihapus"); }catch(err){ toast(err.message); b.disabled=false; } } });
+function planKlienInfo(name){ const k=klienKey(name); if(!k) return {acts:[],open:null,won:null};
+  const acts=groupActs(mine).filter(a=>klienKey(a.latest.klien)===k); return {acts,open:acts.find(a=>a.open)||null,won:acts.find(a=>!a.open&&a.status==="Diterima")||null}; }
+function planTipe(){ const i=planKlienInfo($("plKlien").value), adm=$("plAdm")&&$("plAdm").checked;
+  if(i.open) return {tipe:"Kunjungan lanjutan",aid:i.open.id};
+  if(i.won&&adm) return {tipe:"Administrasi",aid:i.won.id};
+  if(i.acts.length) return {tipe:"Penawaran baru",aid:""};
+  return {tipe:"Klien baru",aid:""}; }
+function renderPlTipe(){ const name=$("plKlien").value.trim(), el=$("plTipe"); if(!name){ el.innerHTML=""; return; }
+  const i=planKlienInfo(name), was=$("plAdm")&&$("plAdm").checked;
+  if(i.acts.length&&!$("plLokasi").value) $("plLokasi").value=i.acts[0].latest.lokasi||"";
+  el.innerHTML=i.open?`<span class="hint">Jenis: <b>Kunjungan lanjutan</b> ke-${i.open.rows.length+1} · status terakhir ${esc(i.open.status||"-")}${i.open.latest.rencana?" · rencana: "+esc(i.open.latest.rencana):""}</span>`
+    :i.acts.length?`<span class="hint">Jenis: <b>${i.won&&was?"Kunjungan administrasi":"Penawaran baru"}</b> · klien ini sudah ${i.acts[0].status==="Diterima"?"deal":"menolak"} sebelumnya.</span>${i.won?`<label style="display:flex;gap:8px;align-items:center;font-weight:500;margin-top:6px"><input type="checkbox" id="plAdm" style="width:auto"${was?" checked":""}> Kunjungan administrasi (tagihan / kwitansi / bukti tayang)</label>`:""}`
+    :`<span class="hint">Jenis: <b>Klien baru</b> (belum pernah kamu kunjungi).</span>`;
+  $("plAdm")&&($("plAdm").onchange=renderPlTipe); }
+$("plKlien").addEventListener("input",renderPlTipe);
+$("plTgl").addEventListener("change",renderPlSug);
+function renderPlSug(){ const D=$("plTgl").value||today(), el=$("plSug"); if(PLEDIT){ el.innerHTML=""; return; }
+  const planned=new Set((PLANS||[]).filter(p=>p.tanggal===D&&p.status!=="Batal").map(p=>klienKey(p.klien)||p.klien));
+  const fu=groupActs(mine).filter(a=>a.open&&a.latest.tglFu&&a.latest.tglFu<=D&&!planned.has(klienKey(a.latest.klien)||a.latest.klien)).sort((a,b)=>a.latest.tglFu.localeCompare(b.latest.tglFu)).slice(0,8);
+  el.innerHTML=fu.length?`<div class="plsug"><b>Follow-up terjadwal sampai ${fmtDate(D)}</b>${fu.map(a=>`<div class="r"><span>${esc(a.latest.klien)} <span class="hint">· follow-up ${fmtDate(a.latest.tglFu)}${a.latest.rencana?" · "+esc(a.latest.rencana):""}</span></span><button type="button" class="btn sm" data-psug="${a.id}">+ Rencanakan</button></div>`).join("")}</div>`:"";
+  el.querySelectorAll("[data-psug]").forEach(b=>b.onclick=async()=>{ const a=groupActs(mine).find(x=>x.id===b.dataset.psug); if(!a) return; b.disabled=true;
+    try{ upsertPlan(await api("apiSavePlan",SESSION,{tanggal:D,jam:"",klien:a.latest.klien,lokasi:a.latest.lokasi||"",tujuan:a.latest.rencana||"Follow-up",tipe:"Kunjungan lanjutan",aktivitasId:a.id})); $("plNeed").hidden=true; toast("Rencana "+a.latest.klien+" ditambahkan"); renderPlSug(); }
+    catch(err){ msg($("plMsg"),err.message,"err"); b.disabled=false; } }); }
+function openPlanForm(p,{need=false,tgl=null}={}){ PLEDIT=p||null; cur=null; dirty=false;
+  $("fPlan").reset(); msg($("plMsg"),""); $("plNeed").hidden=!need; $("plTgl").min=today();
+  const h=new Date().getHours();
+  $("plTgl").value=p?p.tanggal:(tgl||(need?today():(h>=15?addDays(today(),1):today())));
+  $("plJam").value=p?p.jam||"":""; $("plKlien").value=p?p.klien:""; $("plLokasi").value=p?p.lokasi||"":""; $("plTujuan").value=p?p.tujuan||"":"";
+  $("plTipe").innerHTML=""; if(p) renderPlTipe(); if(p&&p.tipe==="Administrasi"&&$("plAdm")){ $("plAdm").checked=true; renderPlTipe(); }
+  $("plTitle").textContent=p?"Ubah rencana · "+p.klien:"Rencana kunjungan"; $("plSaveMore").hidden=!!p;
+  showScreen("plan"); renderPlSug(); if(!p) setTimeout(()=>$("plKlien").focus(),50); }
+async function savePlan(more){ const k=planTipe();
+  const d={id:PLEDIT?PLEDIT.id:null,tanggal:$("plTgl").value,jam:$("plJam").value,klien:$("plKlien").value.trim(),lokasi:$("plLokasi").value.trim(),tujuan:$("plTujuan").value.trim(),tipe:k.tipe,aktivitasId:k.aid};
+  if(!d.tanggal) return msg($("plMsg"),"Pilih tanggal kunjungan.","err"); if(d.tanggal<today()) return msg($("plMsg"),"Tanggal rencana tidak boleh sebelum hari ini.","err");
+  if(!d.klien){ $("plKlien").focus(); return msg($("plMsg"),"Isi nama klien yang akan dikunjungi.","err"); }
+  $("plSave").disabled=$("plSaveMore").disabled=true; msg($("plMsg"),"Menyimpan…");
+  try{ const p=await api("apiSavePlan",SESSION,d); upsertPlan(p); toast(PLEDIT?"Rencana diperbarui":`Rencana kunjungan ${p.klien} (${fmtDate(p.tanggal)}) tersimpan`);
+    if(more){ openPlanForm(null,{tgl:d.tanggal}); }
+    else { planDay=p.tanggal===today()?"today":p.tanggal===addDays(today(),1)?"tomorrow":"week"; PLEDIT=null; resetForm(); } }
+  catch(err){ msg($("plMsg"),err.message,"err"); }
+  finally{ $("plSave").disabled=$("plSaveMore").disabled=false; } }
+$("plSave").onclick=()=>savePlan(false); $("plSaveMore").onclick=()=>savePlan(true);
+function startFromPlan(p){ const on=mine.find(r=>r.visitStatus==="Di lokasi"); if(on){ toast("Selesaikan dulu kunjungan ke "+on.klien+"."); return openRow(on); }
+  const i=planKlienInfo(p.klien), a=(p.aktivitasId&&groupActs(mine).find(x=>x.id===p.aktivitasId&&x.open))||i.open;
+  if(a) startFollowup(a);
+  else if(p.tipe==="Administrasi"&&i.won) startAdminVisit(i.won);
+  else if(i.acts.length) startReoffer(i.acts[0]);
+  else { startNew(); $("klien").value=p.klien; if(p.lokasi) $("lokasi").value=p.lokasi; checkKlienLive(); }
+  cur.planId=p.id; renderPlanInfo(); }
+function planForCur(){ if(!cur||!PLANS) return null; if(cur.planId) return PLANS.find(x=>x.id===cur.planId)||null;
+  const t=$("tanggal").value||today(), k=klienKey($("klien").value);
+  return PLANS.find(x=>planSt(x)==="Rencana"&&x.tanggal===t&&((cur.aktivitasId&&x.aktivitasId===cur.aktivitasId)||(k&&klienKey(x.klien)===k)))||null; }
+function renderPlanInfo(){ const el=$("ciPlan"); if(!el) return;
+  if(!cur||PLANS===null||isLayJ()||!$("klien").value.trim()){ el.hidden=true; return; }
+  const p=planForCur(); el.hidden=false; el.className="planinfo "+(p?"ok":"off");
+  el.innerHTML=p?`<b>Sesuai rencana kunjungan</b> · ${esc(p.klien)}${p.jam?" · jam "+esc(p.jam):""}${p.tujuan?" · "+esc(p.tujuan):""}`
+    :`<b>Di luar rencana kunjungan.</b> Tetap boleh dilanjutkan bila ada perubahan di lapangan; kunjungan ini dicatat sebagai kunjungan di luar rencana.`; }
+// ----- pengingat
+function renderPlanAlert(){ const el=$("planAlert"); if(!el) return; const b=$("planBadge");
+  if(PLANS===null||!PERM.lapor){ el.hidden=true; b.hidden=true; return; }
+  const t=today(), tm=addDays(t,1), now=new Date(), hhmm=pad(now.getHours())+":"+pad(now.getMinutes());
+  const pend=PLANS.filter(p=>p.tanggal===t&&planSt(p)==="Rencana").sort((a,c)=>(a.jam||"99").localeCompare(c.jam||"99")), late=PLANS.filter(p=>planSt(p)==="Terlewat"&&p.tanggal>=addDays(t,-7));
+  const it=[];
+  if(!isAdminRole()&&!PLANS.some(p=>p.tanggal===t)) it.push(`<div class="r"><span><b>Belum ada rencana kunjungan hari ini.</b> Buat rencana dulu sebelum memulai aktivitas.</span><button type="button" class="btn sm primary" data-pnew="${t}">+ Rencana hari ini</button></div>`);
+  if(pend.length) it.push(`<div class="r"><span><b>${pend.length} rencana kunjungan hari ini belum dilakukan:</b> ${pend.map(p=>esc(p.klien)+(p.jam?` (${esc(p.jam)}${p.jam<hhmm?", sudah lewat":""})`:"")).join(", ")}</span><button type="button" class="btn sm" data-pday="today">Lihat rencana</button></div>`);
+  if(late.length) it.push(`<div class="r"><span><b>${late.length} rencana sebelumnya tidak terealisasi</b> (${late.slice(0,3).map(p=>esc(p.klien)).join(", ")}${late.length>3?", dst.":""}). Jadwalkan ulang atau tandai batal dengan alasan.</span><button type="button" class="btn sm" data-pday="past">Lihat</button></div>`);
+  if(!isAdminRole()&&now.getHours()>=15&&!PLANS.some(p=>p.tanggal===tm)) it.push(`<div class="r"><span><b>Rencana kunjungan besok belum dibuat.</b></span><button type="button" class="btn sm" data-pnew="${tm}">+ Rencana besok</button></div>`);
+  el.hidden=!it.length; el.innerHTML=`<b>Pengingat rencana kunjungan</b>`+it.join("");
+  const n=pend.length+late.length+(!isAdminRole()&&!PLANS.some(p=>p.tanggal===t)?1:0); b.hidden=!n; b.textContent=n>9?"9+":String(n); }
+$("planAlert").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.pnew) openPlanForm(null,{tgl:b.dataset.pnew,need:b.dataset.pnew===today()&&needPlanToday()});
+  if(b.dataset.pday){ planDay=b.dataset.pday; renderPlans(); $("planZone").scrollIntoView({behavior:"smooth",block:"start"}); } });
+let swReg=null; try{ if("serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js").then(r=>swReg=r).catch(()=>{}); }catch(e){}
+function notifyMe(title,body,tag){ try{ if(!("Notification" in window)||Notification.permission!=="granted") return; if(swReg&&swReg.showNotification) swReg.showNotification(title,{body,tag}); else new Notification(title,{body,tag}); }catch(e){} }
+function onceKey(k){ try{ const K="bsi_ntf_"+(ME?ME.id:"")+"_"+k; if(localStorage.getItem(K)) return false; localStorage.setItem(K,"1"); }catch(e){} return true; }
+function remind(key,text){ if(!onceKey(key)) return; toast(text); notifyMe("Pengingat rencana kunjungan",text,key); }
+function planTick(first){ if(!SESSION||!PLANS||!ME||!PERM.lapor) return; const t=today(), now=new Date(), mins=now.getHours()*60+now.getMinutes();
+  const pend=PLANS.filter(p=>p.tanggal===t&&planSt(p)==="Rencana");
+  pend.forEach(p=>{ if(!p.jam) return; const [h,m]=p.jam.split(":").map(Number), due=h*60+m; if(mins>=due-30&&mins<=due+180) remind(t+"_"+p.id,`Kunjungan ke ${p.klien} direncanakan jam ${p.jam}.`); });
+  if(first&&pend.length&&mins>=7*60) remind(t+"_buka_"+(mins<12*60?"pagi":"siang"),`Hari ini ada ${pend.length} rencana kunjungan yang belum dilakukan.`);
+  if(mins>=15*60&&pend.length) remind(t+"_sore",`${pend.length} rencana kunjungan hari ini belum dilakukan: ${pend.map(p=>p.klien).join(", ")}.`);
+  if(!isAdminRole()&&mins>=16*60&&!PLANS.some(p=>p.tanggal===addDays(t,1))) remind(t+"_besok","Jangan lupa buat rencana kunjungan untuk besok.");
+  if(screen==="list") renderPlanAlert(); }
+setInterval(()=>planTick(false),60000);
+$("ntfBtn").onclick=async()=>{ try{ const r=await Notification.requestPermission(); toast(r==="granted"?"Notifikasi pengingat aktif selama aplikasi terbuka.":"Notifikasi tidak diizinkan. Pengingat tetap tampil di aplikasi."); }catch(e){} renderPlans(); };
+// ----- dashboard: rencana vs realisasi
+function planStats(plans,rows,A,B){ const t=today(), ps=plans.filter(p=>inRange(p.tanggal,A,B)&&p.tanggal<=t);
+  const by=s=>ps.filter(p=>planSt(p)===s), real=by("Terealisasi"), bat=by("Batal"), late=by("Terlewat"), pendToday=by("Rencana"), den=ps.length-pendToday.length;
+  const vis=rows.filter(r=>!isLay(r)&&inRange(r.tanggal,A,B)&&(!DASH.planStart||r.tanggal>=DASH.planStart)), planned=vis.filter(r=>r.planId), unpl=vis.filter(r=>!r.planId);
+  return {ps,real,bat,late,pendToday,den,pct:den?Math.round(real.length/den*100):null,vis,planned,unpl,pctPlanned:vis.length?Math.round(planned.length/vis.length*100):null}; }
+const pctTxt=v=>v==null?"-":v+"%";
+const pbar=v=>`<div class="pbar" title="${pctTxt(v)}"><i style="width:${v||0}%;background:${v==null?"var(--muted)":v>=80?"var(--good)":v>=60?"var(--warn)":"var(--bad)"}"></i></div>`;
+function planScope(){ const tm=$("fTim").value, sl=$("fSales").value; return (DASH.plans||[]).filter(p=>(!tm||(p.tim||"")===tm)&&(!sl||p.sales===sl)); }
+function renderPlanPanel(){ if(!RK.base) return; const {A,B,base}=RK, plans=planScope(), S=planStats(plans,base,A,B), t=today();
+  $("planSum").innerHTML=`<div><span>Rencana kunjungan</span><b>${S.den}</b>${S.pendToday.length?`<small class="hint"> +${S.pendToday.length} hari ini</small>`:""}</div>
+    <div><span>Terealisasi</span><b>${S.real.length} · ${pctTxt(S.pct)}</b></div>
+    <div><span>Tidak terealisasi</span><b>${S.late.length+S.bat.length}</b><small class="hint"> ${S.bat.length} batal · ${S.late.length} terlewat</small></div>
+    <div><span>Kunjungan di luar rencana</span><b>${S.unpl.length}</b><small class="hint"> dari ${S.vis.length} kunjungan</small></div>
+    <div><span>Kunjungan terencana</span><b>${pctTxt(S.pctPlanned)}</b></div>`;
+  const names=[...new Set([...(RK.salesIn||[]).map(u=>u.nama),...plans.map(p=>p.sales)])].filter(Boolean);
+  const rowsH=names.map(n=>{ const x=planStats(plans.filter(p=>p.sales===n),base.filter(r=>r.sales===n),A,B); const tim=((RK.salesIn||[]).find(u=>u.nama===n)||plans.find(p=>p.sales===n)||{}).tim||"-"; return {n,tim,x}; })
+    .sort((a,b)=>(b.x.pct??-1)-(a.x.pct??-1)||b.x.den-a.x.den);
+  RK.planBy=rowsH;
+  $("planRows").innerHTML=rowsH.length?rowsH.map(({n,tim,x})=>`<tr><td><b>${esc(n)}</b></td><td>${esc(tim)}</td><td class="num">${x.den}</td><td class="num">${x.real.length}</td><td class="num"><div style="display:flex;gap:6px;align-items:center;justify-content:flex-end">${pctTxt(x.pct)}${pbar(x.pct)}</div></td><td class="num">${x.bat.length}</td><td class="num">${x.late.length}</td><td class="num">${x.unpl.length}</td><td class="num">${x.vis.length}</td><td class="num">${pctTxt(x.pctPlanned)}</td><td><button type="button" class="btn sm" data-pls="${esc(n)}">Rincian</button></td></tr>`).join("")
+    :`<tr><td colspan="11" class="empty" style="padding:16px">Belum ada rencana kunjungan di periode ini.</td></tr>`;
+  const td=plans.filter(p=>p.tanggal===t), tdP=td.filter(p=>planSt(p)==="Rencana");
+  $("planToday").innerHTML=td.length?`<b style="font-size:14px">Rencana hari ini: ${td.filter(p=>planSt(p)==="Terealisasi").length}/${td.length} terealisasi${td.some(p=>planSt(p)==="Batal")?` · ${td.filter(p=>planSt(p)==="Batal").length} batal`:""}</b>${tdP.length?`<div class="hint" style="margin-top:4px">Belum dikunjungi: ${tdP.map(p=>`${esc(p.sales)} → ${esc(p.klien)}${p.jam?" ("+esc(p.jam)+")":""}`).join(" · ")}</div>`:""}`
+    :`<span class="hint">Belum ada rencana kunjungan untuk hari ini${(RK.salesIn||[]).length?" dari sales mana pun":""}.</span>`; }
+$("planRows").addEventListener("click",e=>{ const b=e.target.closest("[data-pls]"); if(!b) return; const tr=b.closest("tr"), nx=tr.nextElementSibling;
+  if(nx&&nx.classList.contains("pldet")){ nx.remove(); b.textContent="Rincian"; return; }
+  const n=b.dataset.pls, {A,B}=RK, ps=planScope().filter(p=>p.sales===n&&inRange(p.tanggal,A,B)).sort((a,c)=>c.tanggal.localeCompare(a.tanggal));
+  const unpl=planStats(planScope().filter(p=>p.sales===n),RK.base.filter(r=>r.sales===n),A,B).unpl;
+  const d=document.createElement("tr"); d.className="pldet"; d.innerHTML=`<td colspan="11"><div style="display:flex;flex-direction:column;gap:4px;font-size:13px;padding:4px 0">${ps.length?ps.map(p=>{ const st=planSt(p); return `<div>${fmtDate(p.tanggal)}${p.jam?" "+esc(p.jam):""} · <b>${esc(p.klien)}</b> · ${esc(p.tipe||"")} <span class="pill pst-${st}">${st==="Rencana"?"Belum dikunjungi":st}</span>${st==="Batal"?` <span class="hint">alasan: ${esc(p.alasanBatal||"-")}</span>`:""}${p.tujuan?` <span class="hint">· ${esc(p.tujuan)}</span>`:""}</div>`; }).join(""):'<span class="hint">Tidak ada rencana di periode ini.</span>'}
+    ${unpl.length?`<div style="margin-top:6px"><b>Kunjungan di luar rencana (${unpl.length}):</b> ${unpl.slice(0,30).map(r=>`${fmtDate(r.tanggal)} ${esc(r.klien)}`).join(" · ")}</div>`:""}</div></td>`;
+  tr.after(d); b.textContent="Tutup"; });
+function planReportHtml(n){ const {A,B,base}=RK, plans=planScope().filter(p=>p.sales===n), x=planStats(plans,base.filter(r=>r.sales===n),A,B);
+  const miss=x.ps.filter(p=>["Batal","Terlewat"].includes(planSt(p))).sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+  return {x,html:`<h3>Rencana vs realisasi kunjungan (plan visit)</h3><table><thead><tr><th class="n">Rencana</th><th class="n">Terealisasi</th><th class="n">% realisasi</th><th class="n">Batal</th><th class="n">Terlewat</th><th class="n">Kunjungan di luar rencana</th><th class="n">Total kunjungan</th><th class="n">% kunjungan terencana</th></tr></thead>
+    <tbody><tr><td class="n">${x.den}</td><td class="n">${x.real.length}</td><td class="n">${pctTxt(x.pct)}</td><td class="n">${x.bat.length}</td><td class="n">${x.late.length}</td><td class="n">${x.unpl.length}</td><td class="n">${x.vis.length}</td><td class="n">${pctTxt(x.pctPlanned)}</td></tr></tbody></table>
+    ${miss.length?`<table style="margin-top:6px"><thead><tr><th>Tanggal</th><th>Klien</th><th>Status</th><th>Alasan / catatan</th></tr></thead><tbody>${miss.map(p=>`<tr><td>${fmtDate(p.tanggal)}</td><td>${esc(p.klien)}</td><td>${planSt(p)==="Batal"?"Batal":"Tidak dikunjungi"}</td><td>${esc(p.alasanBatal||p.tujuan||"-")}</td></tr>`).join("")}</tbody></table>`:""}`}; }
+function planEval(x){ if(!x) return null; if(!x.den&&!x.pendToday.length) return x.vis.length?`Belum membuat <b>rencana kunjungan (plan visit)</b> pada periode ini; seluruh ${x.vis.length} kunjungan tercatat di luar rencana.`:null;
+  if(!x.den) return null;
+  return `Realisasi rencana kunjungan <b>${x.pct}%</b> (${x.real.length} dari ${x.den} rencana${x.bat.length?`, ${x.bat.length} dibatalkan`:""}${x.late.length?`, ${x.late.length} terlewat`:""})`+(x.pct>=80?" — disiplin rencana baik.":x.pct>=60?" — cukup, masih bisa ditingkatkan.":" — perlu perbaikan disiplin rencana kunjungan.")+(x.unpl.length?` Ada ${x.unpl.length} kunjungan di luar rencana (${100-(x.pctPlanned||0)}% dari total kunjungan).`:""); }
+function buildPlanReport(name){ const {A,B}=RK, logo=(document.querySelector(".logoplate img")||{}).src||"";
+  const names=name?[name]:(RK.planBy||[]).map(r=>r.n), all=planStats(planScope(),RK.base,A,B);
+  const head=`<div class="rep"><div class="rhead"><div><h2>Laporan Rencana vs Realisasi Kunjungan</h2><div style="color:#5D6479">Periode ${rangeTxt(A,B)}${name?"":" · "+esc($("scopeTxt").textContent||"")}</div>${name?`<div style="margin-top:8px;font-size:15px"><b>${esc(name)}</b></div>`:""}</div>${logo?`<img src="${logo}" alt="Berkah Sinergi Ide Group">`:""}</div>
+    ${name?"":`<div class="rmeta"><div><span>Rencana</span><b>${all.den}</b></div><div><span>Terealisasi</span><b>${all.real.length} · ${pctTxt(all.pct)}</b></div><div><span>Di luar rencana</span><b>${all.unpl.length}</b></div><div><span>Kunjungan terencana</span><b>${pctTxt(all.pctPlanned)}</b></div></div>
+    <h3>Ringkasan per sales</h3><table><thead><tr><th>Sales</th><th class="n">Rencana</th><th class="n">Terealisasi</th><th class="n">% realisasi</th><th class="n">Batal</th><th class="n">Terlewat</th><th class="n">Di luar rencana</th><th class="n">% terencana</th></tr></thead><tbody>
+    ${(RK.planBy||[]).map(({n,x})=>`<tr><td>${esc(n)}</td><td class="n">${x.den}</td><td class="n">${x.real.length}</td><td class="n">${pctTxt(x.pct)}</td><td class="n">${x.bat.length}</td><td class="n">${x.late.length}</td><td class="n">${x.unpl.length}</td><td class="n">${pctTxt(x.pctPlanned)}</td></tr>`).join("")}</tbody></table>`}`;
+  const body=names.map(n=>{ const r=planReportHtml(n), ev=planEval(r.x); return `${name?"":`<h3 style="margin-top:18px">${esc(n)}</h3>`}${r.html.replace("<h3>Rencana vs realisasi kunjungan (plan visit)</h3>",name?"<h3>Rencana vs realisasi kunjungan</h3>":"")}${ev?`<ul class="eval"><li>${ev}</li></ul>`:""}`; }).join("");
+  $("printArea").innerHTML=head+body+`<div class="foot">Dicetak ${dt(Date.now())} dari aplikasi Laporan Sales BERKAH SINERGI IDE</div></div>`;
+  show("report"); }
 
 // ----- daftar aktivitas
 function groupActs(rows){
@@ -1360,7 +1606,8 @@ function groupActs(rows){
     return {id,rows:rs,latest,close,status:st,open:!close,last:latest.tanggal||"",closed:close?close.tanggal:"",adminVisits:rs.filter(r=>r.jenis===ADMIN_J).length,barter:(close||latest).barter==="Ya",barterKet:(close||latest).barterKet||""}; })
     .sort((a,b)=>b.last.localeCompare(a.last)||(b.latest.updatedAt||0)-(a.latest.updatedAt||0));
 }
-function upsertMine(r){ const i=mine.findIndex(x=>x.id===r.id); if(i>=0) mine[i]=r; else mine.unshift(r); if(screen==="list") renderMine(); }
+function upsertMine(r){ if(r.planId&&PLANS){ const p=PLANS.find(x=>x.id===r.planId); if(p&&!p.realisasiId){ p.status="Terealisasi"; p.realisasiId=r.id; p.realisasiAt=Date.now(); } }
+  const i=mine.findIndex(x=>x.id===r.id); if(i>=0) mine[i]=r; else mine.unshift(r); if(screen==="list") renderMine(); }
 const stPill=s=>s?`<span class="pill st-${esc(s)}">${esc(s)}</span>`:"";
 function histHtml(a){ return a.rows.slice().reverse().map(r=>`<div class="hrow"><span class="k">#${r.kunjunganKe||1}</span><span class="t">${r.jenis===ADMIN_J?'<span class="pill adm">Administrasi</span> ':""}${fmtDate(r.tanggal)} · ${esc(r.jenis===ADMIN_J?(r.keperluan||"-"):(r.jenis||"-"))}${r.checkIn?` · ${hm(r.checkIn.at)}–${r.checkOut?hm(r.checkOut.at):"…"}${r.checkOut?" ("+dur(r.checkOut.at-r.checkIn.at)+")":""}`:""}
    ${r.status?" · "+esc(normSt(r.status)):""}${valOf(r)?" · "+rpShort(valOf(r)):""}${r.hasil?`<br><span class="hint">${esc(r.hasil)}</span>`:""}</span>
@@ -1368,7 +1615,7 @@ function histHtml(a){ return a.rows.slice().reverse().map(r=>`<div class="hrow">
 function actCard(a){
   const L=a.latest, t=today(), inProg=L.visitStatus==="Di lokasi"||L.visitStatus==="Isi hasil";
   const fu=a.open&&L.tglFu?`<span>Follow-up <b class="${L.tglFu<t?"fu-late":L.tglFu===t?"fu-today":""}">${fmtDate(L.tglFu)}</b></span>`:"";
-  return `<article class="act ${a.open?"":a.status==="Diterima"?"won":"lost"}" data-act="${a.id}"><div class="top"><span class="client">${esc(L.klien)}</span>${L.visitStatus==="Di lokasi"?'<span class="pill vs-onsite">Di lokasi</span>':L.visitStatus==="Isi hasil"?'<span class="pill vs-onsite">Hasil belum diisi</span>':""}${stPill(a.status)}${a.barter?'<span class="pill barter">Full barter</span>':""}</div>
+  return `<article class="act ${a.open?"":a.status==="Diterima"?"won":"lost"}" data-act="${a.id}"><div class="top"><span class="client">${esc(L.klien)}</span>${L.visitStatus==="Di lokasi"?'<span class="pill vs-onsite">Di lokasi</span>':L.visitStatus==="Isi hasil"?'<span class="pill vs-onsite">Hasil belum diisi</span>':""}${stPill(a.status)}${a.barter?'<span class="pill barter">Full barter</span>':""}${PLANS&&PLANS.some(p=>p.tanggal===t&&planSt(p)==="Rencana"&&(p.aktivitasId===a.id||klienKey(p.klien)===klienKey(L.klien)))?'<span class="pill pst-Rencana">Rencana hari ini</span>':""}</div>
     ${DUPS.some(d=>d.aktivitasId===a.id)?'<div style="margin-top:4px"><span class="pill dup">⚠ Data klien ganda</span></div>':""}
     <div class="meta"><span class="vcount">${a.rows.length}× kunjungan</span> terakhir ${fmtDate(L.tanggal)}${L.pic?" · PIC "+esc(L.pic):""}${a.close?` · ${a.status==="Diterima"?"deal":"ditolak"} ${fmtDate(a.closed)}`:""}${a.adminVisits?` · ${a.adminVisits}× administrasi`:""}</div>
     <div class="nums">${a.barter?`<span>Barter: <b style="font-family:var(--font-ui)">${esc(a.barterKet||"-")}</b> · tanpa revenue</span>`:""}${L.nilai?`<span>Penawaran <b>${rp(L.nilai)}</b></span>`:""}${L.nilaiNego?`<span>Negosiasi <b>${rp(L.nilaiNego)}</b></span>`:""}${L.nilaiDeal&&a.status==="Diterima"?`<span>Deal <b>${rp(L.nilaiDeal)}</b></span>`:""}${a.status==="Lead"&&L.lanjut?`<span>Lanjut ke penawaran: <b>${esc(L.lanjut)}</b></span>`:""}${(L.produk||[]).length?`<span>${esc(L.produk.join(", "))}</span>`:""}${fu}</div>
@@ -1401,7 +1648,7 @@ function renderMine(){
   const DP=donePeriod(), done=DP?doneAll.filter(a=>inRange(a.closed,DP.start,DP.end)):doneAll;
   const ps=(MYKPI&&MYKPI.periods&&MYKPI.periods.length)?MYKPI.periods:[curMonthPer()], dsel=donePer==="all"?"all":String(ps.indexOf(DP));
   $("doneSel").innerHTML=ps.map((p,i)=>`<option value="${i}">${esc(perLabel(p))}</option>`).join("")+`<option value="all">Semua periode</option>`; $("doneSel").value=dsel;
-  renderMyKpi(); renderDupBox();
+  renderMyKpi(); renderDupBox(); renderPlans(); renderPlanAlert();
   const prog=mine.filter(r=>r.visitStatus==="Di lokasi"||r.visitStatus==="Isi hasil"), box=$("resume");
   box.hidden=!prog.length;
   box.innerHTML=`<b>Perlu diselesaikan</b>`+prog.map(r=>`<div class="r"><span>${esc(r.klien)} · ${r.visitStatus==="Di lokasi"?"sedang di lokasi sejak "+hm(r.checkIn&&r.checkIn.at):"sudah check-out, hasil belum diisi"}</span><button type="button" class="btn sm primary" data-row="${r.id}">${r.visitStatus==="Di lokasi"?"Buka timer":"Isi hasil"}</button></div>`).join("");
@@ -1416,7 +1663,7 @@ function renderMine(){
 const pendingDel=new Set();
 async function delReport(id,b){
   if(!pendingDel.has(id)){ pendingDel.add(id); b.textContent="Tekan lagi untuk hapus"; setTimeout(()=>{pendingDel.delete(id); if(b.isConnected) b.textContent="Hapus";},3000); return; }
-  try{ await api("apiDelete",SESSION,id); mine=mine.filter(x=>x.id!==id); all=all.filter(x=>x.id!==id); if(cur&&cur.row&&cur.row.id===id) resetForm(); renderMine(); if(!$("view-rekap").hidden) render(); toast("Kunjungan dihapus"); }
+  try{ await api("apiDelete",SESSION,id); mine=mine.filter(x=>x.id!==id); all=all.filter(x=>x.id!==id); if(cur&&cur.row&&cur.row.id===id) resetForm(); renderMine(); loadPlans(); if(!$("view-rekap").hidden) render(); toast("Kunjungan dihapus"); }
   catch(err){ toast(err.message||"Gagal menghapus"); } }
 // ----- duplikasi klien
 let DUPS=[];
@@ -1538,6 +1785,7 @@ function chooseClient(it){
     if(k==="follow") startFollowup(oa); else if(k==="admin") startAdminVisit(won); else { box.hidden=true; } });
   checkKlienLive();
 }
+$("tanggal").addEventListener("change",()=>renderPlanInfo()); $("klien").addEventListener("input",()=>renderPlanInfo());
 $("klien").addEventListener("focus",()=>{ dropIdx=-1; renderDrop(); });
 $("klien").addEventListener("input",()=>{ dropIdx=-1; $("ciOwn").hidden=true; if(cur) cur.fromClient=null; renderDrop(); });
 $("klien").addEventListener("blur",()=>setTimeout(()=>{ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#klienDrop")) return; $("klienDrop").hidden=true; $("klien").setAttribute("aria-expanded","false"); },180));
@@ -1627,9 +1875,9 @@ function onListClick(e){ const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.eklien) return openEditKlien(b.dataset.eklien);
   if(b.dataset.admv||b.dataset.reoffer){ const on=mine.find(r=>r.visitStatus==="Di lokasi"); if(on){ toast("Selesaikan dulu kunjungan ke "+on.klien+"."); return openRow(on); }
     const a=groupActs(mine).find(x=>x.id===(b.dataset.admv||b.dataset.reoffer)); if(!a) return;
-    return b.dataset.admv?startAdminVisit(a):startReoffer(a); }
+    return withPlan(()=>b.dataset.admv?startAdminVisit(a):startReoffer(a)); }
   if(b.dataset.row){ const r=mine.find(x=>x.id===b.dataset.row); if(r) openRow(r); }
-  if(b.dataset.follow){ const a=groupActs(mine).find(x=>x.id===b.dataset.follow); if(a){ const on=mine.find(r=>r.visitStatus==="Di lokasi"); if(on){ toast("Selesaikan dulu kunjungan ke "+on.klien+"."); return openRow(on); } startFollowup(a); } }
+  if(b.dataset.follow){ const a=groupActs(mine).find(x=>x.id===b.dataset.follow); if(a){ const on=mine.find(r=>r.visitStatus==="Di lokasi"); if(on){ toast("Selesaikan dulu kunjungan ke "+on.klien+"."); return openRow(on); } withPlan(()=>startFollowup(a)); } }
   if(b.dataset.hist){ const h=b.closest(".act").querySelector(".hist"); h.hidden=!h.hidden; }
   if(b.dataset.del) delReport(b.dataset.del,b); }
 ["openList","doneList","resume","detList","layList"].forEach(id=>$(id).addEventListener("click",onListClick));
@@ -1827,7 +2075,7 @@ document.querySelectorAll("[data-pmv]").forEach(b=>b.onclick=()=>{ pmView=b.data
 function renderMonitor(){ const ns=salesNames();
   if(!$("mvDate").value) $("mvDate").value=today(); if(!$("pmDay").value) $("pmDay").value=today(); if(!$("pmMonth").value) $("pmMonth").value=today().slice(0,7);
   fillSel($("mvSales"),ns,"Semua sales (ringkasan)"); fillSel($("pmSales"),ns,null);
-  renderMove(); renderOpen(); renderPm(); renderLay(); }
+  renderMove(); renderOpen(); renderPm(); renderLay(); renderPlanPanel(); }
 // ----- aktivitas layanan (terpisah dari penjualan)
 function layStats(rows){ const keg={}; rows.forEach(r=>String(r.keperluan||"Lainnya").split(", ").forEach(k=>keg[k]=(keg[k]||0)+1));
   return {n:rows.length,dur:rows.reduce((s,r)=>s+vDur(r),0),klien:new Set(rows.map(r=>(r.klien||"").toLowerCase())).size,keg:Object.entries(keg).sort((a,b)=>b[1]-a[1])}; }
@@ -1878,6 +2126,7 @@ function evalSales(x){
   else if(!x.barter) ev.push("Belum ada klien yang mencapai hasil final (deal / ditolak) pada periode ini.");
   if(x.barter) ev.push(`Ada <b>${x.barter} deal full barter</b> (kegiatan non-profit, tanpa revenue rupiah). Deal ini dicatat sebagai kontribusi relasi/brand dan <b>tidak dihitung</b> ke capaian KPI.`);
   if(x.open.length){ const neg=x.open.filter(a=>a.status==="Negosiasi"); ev.push(`Masih ada <b>${x.open.length} prospek berjalan</b> senilai ${rp(x.open.reduce((s,a)=>s+valOpen(a.latest),0))}`+(neg.length?`, ${neg.length} di antaranya sudah tahap negosiasi. Prioritaskan untuk closing.`:".")); }
+  const pe=x.plan&&planEval(x.plan.x); if(pe) ev.push(pe);
   if(x.late.length) ev.push(`<b>${x.late.length} follow-up terlewat</b> dari jadwal (${x.late.slice(0,3).map(a=>esc(a.latest.klien)).join(", ")}${x.late.length>3?", dst.":""}). Segera tindak lanjuti.`);
   const reasons=x.lostActs.map(a=>(a.close||a.latest).kendala).filter(Boolean); if(reasons.length) ev.push(`Alasan penolakan yang tercatat: ${reasons.slice(0,3).map(esc).join("; ")}.`);
   return {verdict,ev};
@@ -1893,7 +2142,7 @@ function buildReport(name){
     const dd=vis.filter(r=>vDur(r)>0), t=today();
     const lay=rows.filter(r=>isLay(r)&&inRange(r.tanggal,A,B));
     const x={nLay:lay.length,durLay:lay.reduce((s,r)=>s+vDur(r),0),ach:achieve(rows,A,B),tg:u&&KP?KP.targets[u.id]:null,nVisit:vis.length,nKlien:actsP.length,avgDur:dd.length?dd.reduce((s,r)=>s+vDur(r),0)/dd.length:0,nAdm:vis.filter(r=>r.jenis===ADMIN_J).length,
-      won:wonA.length,lost:lostA.length,barter:brtA.length,teamRate,open,late:open.filter(a=>a.latest.tglFu&&a.latest.tglFu<t),lostActs:lostA};
+      won:wonA.length,lost:lostA.length,barter:brtA.length,teamRate,plan:planReportHtml(n),open,late:open.filter(a=>a.latest.tglFu&&a.latest.tglFu<t),lostActs:lostA};
     const E=evalSales(x), tim=(u&&u.tim)||(rows[0]&&rows[0].tim)||"-";
     const stRows=STATUSES.map(([s])=>{ const g=actsP.filter(a=>a.status===s); return `<tr><td>${s}</td><td class="n">${g.length}</td><td class="n">${rp(g.reduce((v,a)=>v+valOf(a.latest),0))}</td></tr>`; }).join("");
     const kl=actsP.slice().sort((a,b)=>b.last.localeCompare(a.last)).map(a=>{ const L=a.latest; return `<tr><td>${esc(L.klien)}</td><td>${esc(L.kategori||"-")}</td><td class="n">${a.rows.filter(r=>inRange(r.tanggal,A,B)).length} / ${a.rows.length}</td><td>${esc(a.status||"-")}${a.barter?" (barter)":""}</td><td class="n">${a.barter?"Barter":valOf(L)?rp(valOf(L)):"-"}</td><td>${fmtDate(L.tanggal)}</td><td>${esc(a.open&&L.tglFu?fmtDate(L.tglFu):"-")}</td></tr>`; }).join("");
@@ -1904,6 +2153,7 @@ function buildReport(name){
         ${TKEYS.map(([k,l])=>{ const tv=x.tg&&x.tg[k]||0, v=x.ach[k]||0; return `<tr><td>${l}</td><td class="n">${tv?fmtK(k,tv):"-"}</td><td class="n">${fmtK(k,v)}</td><td class="n">${tv?Math.round(v/tv*100)+"%":"-"}</td></tr>`; }).join("")}</tbody></table>
       <h3>Evaluasi singkat <span class="verdict" style="color:${E.verdict[1]};background:${E.verdict[2]};margin-left:6px;text-transform:none;letter-spacing:0">${E.verdict[0]}</span></h3>
       <ul class="eval">${E.ev.map(e=>`<li>${e}</li>`).join("")}</ul>
+      ${x.plan.html}
       <h3>Status klien pada periode ini</h3><table><thead><tr><th>Status</th><th class="n">Klien</th><th class="n">Nilai</th></tr></thead><tbody>${stRows}</tbody></table>
       <h3>Daftar klien (${actsP.length})</h3>${actsP.length?`<table><thead><tr><th>Klien</th><th>Kategori</th><th class="n">Kunjungan (periode / total)</th><th>Status</th><th class="n">Nilai</th><th>Terakhir</th><th>Follow-up</th></tr></thead><tbody>${kl}</tbody></table>`:`<p style="color:#5D6479">Tidak ada klien pada periode ini.</p>`}
       <h3>Kegiatan non-profit · full barter (tanpa revenue)</h3>${brtA.length?`<table><thead><tr><th>Klien</th><th>Bentuk barter</th><th>Produk</th><th class="n">Kunjungan</th><th>Tanggal deal</th></tr></thead><tbody>${brtA.map(a=>`<tr><td>${esc(a.latest.klien)}</td><td>${esc(a.barterKet||"-")}</td><td>${esc(((a.close||a.latest).produk||[]).join(", ")||"-")}</td><td class="n">${a.rows.length}</td><td>${fmtDate(a.closed)}</td></tr>`).join("")}</tbody></table><p style="color:#5D6479;font-size:12px;margin-top:4px">Deal full barter tidak menghasilkan revenue rupiah dan tidak dihitung ke capaian KPI (jumlah deal &amp; nilai deal).</p>`:`<p style="color:#5D6479">Tidak ada deal full barter pada periode ini.</p>`}
@@ -1913,14 +2163,14 @@ function buildReport(name){
   $("printArea").innerHTML=pages.join("")||`<div class="empty"><b>Tidak ada sales</b>untuk filter ini.</div>`;
   show("report");
 }
-$("repBtn").onclick=()=>{ if(!RK.base) return toast("Data rekap belum dimuat."); ($("repType").value==="lay"?buildLayReport:buildReport)($("repSales").value); };
+$("repBtn").onclick=()=>{ if(!RK.base) return toast("Data rekap belum dimuat."); ({lay:buildLayReport,plan:buildPlanReport}[$("repType").value]||buildReport)($("repSales").value); };
 $("repBack").onclick=()=>show("rekap");
 $("repPrint").onclick=()=>window.print();
 async function loadDash(){
   if(dashLoading||!PERM.rekap) return; dashLoading=true; $("reloadBtn").disabled=true; $("lastLoad").textContent="Memuat…";
   try{ const d=await api("apiDashboard",SESSION,400);
     all=(d.rows||[]).map(r=>Object.assign(r,{status:normSt(r.status),aktivitasId:r.aktivitasId||r.id,kunjunganKe:r.kunjunganKe||1}));
-    DASH={kpi:d.kpi||null,sales:d.sales||[]}; $("scopeTxt").textContent=d.scope||"";
+    DASH={kpi:d.kpi||null,sales:d.sales||[],plans:d.plans||[],planStart:d.planStart||""}; $("scopeTxt").textContent=d.scope||"";
     const sel=$("fPeriode"), cv=sel.value; [...sel.querySelectorAll("option[data-per]")].forEach(o=>o.remove());
     (DASH.kpi?DASH.kpi.periods:[]).forEach((x,i)=>{ const o=document.createElement("option"); o.value="p:"+i; o.dataset.per=1; o.textContent="Target: "+perLabel(x)+(i===DASH.kpi.active?" (berjalan)":""); sel.insertBefore(o,sel.querySelector('option[value="today"]')); });
     if([...sel.options].some(o=>o.value===cv)) sel.value=cv;
