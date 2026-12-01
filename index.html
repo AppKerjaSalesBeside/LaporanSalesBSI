@@ -15,6 +15,7 @@
   --bg:#F5F6FA; --surface:#FFFFFF; --sunken:#EDEFF5; --line:#DCE0EA; --fg:#161A2B; --muted:#5D6479;
   --accent:#2447D6; --accent-ink:#FFFFFF; --accent-soft:#E6EBFD;
   --good:#16794A; --good-soft:#E2F4EA; --warn:#A35C00; --warn-soft:#FDF0DC; --bad:#B42335; --bad-soft:#FBE6E9; --info:#5B3FC4; --info-soft:#EEE9FC;
+  --teal:#0F766E; --pink:#BE185D; --orange:#C2410C; --cyan:#0369A1; --slate:#475569; --lime:#4D7C0F;
   --scrim:rgba(10,12,22,.82);
   --font-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-num:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -24,6 +25,7 @@
   --bg:#0F1220; --surface:#171B2C; --sunken:#1E2336; --line:#2C3249; --fg:#E8EAF3; --muted:#9AA1B8;
   --accent:#6F8BFF; --accent-ink:#0B0E1A; --accent-soft:#232C55;
   --good:#4FCB8A; --good-soft:#173328; --warn:#F2B04E; --warn-soft:#3A2C14; --bad:#FF7A89; --bad-soft:#3D1C23; --info:#B39DFF; --info-soft:#2A2350;
+  --teal:#2DD4BF; --pink:#F472B6; --orange:#FB923C; --cyan:#38BDF8; --slate:#A3B1C6; --lime:#A3E635;
   color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -423,6 +425,29 @@ button.kpi:hover{border-color:var(--accent)}
 .mitem .new{background:var(--bad);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px}
 .ekreq{display:flex;flex-direction:column;gap:10px}
 .lay-panel{border-color:var(--info)}
+/* warna pembeda antar panel dashboard */
+.panel[data-pc]{--pc:var(--accent);border-color:color-mix(in srgb,var(--pc) 35%,var(--line));border-top:5px solid var(--pc);background:linear-gradient(color-mix(in srgb,var(--pc) 9%,var(--surface)),var(--surface) 120px)}
+.panel[data-pc]>h2{color:var(--pc);justify-content:flex-start}
+.panel[data-pc]>h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--pc);flex:none;margin-right:-2px}
+.panel[data-pc]>h2 small{color:var(--muted);margin-right:auto}
+.panel[data-pc]>h2>span:first-child,.panel[data-pc]>h2>#rkTitle{margin-right:auto}
+.panel[data-pc="blue"]{--pc:var(--accent)} .panel[data-pc="green"]{--pc:var(--good)} .panel[data-pc="amber"]{--pc:var(--warn)} .panel[data-pc="red"]{--pc:var(--bad)}
+.panel[data-pc="purple"]{--pc:var(--info)} .panel[data-pc="teal"]{--pc:var(--teal)} .panel[data-pc="pink"]{--pc:var(--pink)} .panel[data-pc="orange"]{--pc:var(--orange)}
+.panel[data-pc="cyan"]{--pc:var(--cyan)} .panel[data-pc="slate"]{--pc:var(--slate)} .panel[data-pc="lime"]{--pc:var(--lime)}
+/* tab rencana di Pantau per sales */
+.plrow{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:var(--r);background:var(--surface);padding:10px 14px;font-size:14px}
+.plrow .top{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.plrow .top b{margin-right:auto}
+.plrow.s-Terealisasi{border-left-color:var(--good)}
+.plrow.s-Terlewat{border-left-color:var(--bad);background:var(--bad-soft)}
+.plrow.s-Batal{border-left-color:var(--warn);background:var(--warn-soft)}
+.plrow.s-Rencana{border-left-color:var(--accent)}
+.plrow.s-Luar{border-left-color:var(--orange);border-style:dashed;border-left-style:solid}
+.plhead{display:flex;gap:14px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.plhead .big{font:700 28px var(--font-num);line-height:1}
+.plhead .pbar{flex:1 1 160px;height:12px;border-radius:6px}
+.pllegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 10px}
+.pllegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .lay-panel h2{color:var(--info)}
 .st-Diterima{background:var(--good-soft);color:var(--good)}
 .st-Ditolak{background:var(--bad-soft);color:var(--bad)}
@@ -439,7 +464,7 @@ button.kpi:hover{border-color:var(--accent)}
     <button class="btn primary" type="submit" id="lgBtn">Masuk</button>
     <span class="msg err" id="lgMsg"></span>
     <span class="hint">Lupa PIN? Minta admin mengatur ulang PIN dari menu Pengaturan.</span>
-    <span class="hint" style="text-align:center;opacity:.7">Versi 2026.11.30-q</span>
+    <span class="hint" style="text-align:center;opacity:.7">Versi 2026.12.01-r</span>
   </form>
 </div>
 
@@ -666,7 +691,7 @@ button.kpi:hover{border-color:var(--accent)}
   <section id="view-rekap" hidden>
     <h1>Dashboard sales</h1>
     <p class="lede"><span id="scopeTxt"></span> · data langsung dari Google Sheets. <span id="lastLoad"></span></p>
-    <div class="panel appr-panel" id="apprPanel" hidden><h2>Persetujuan pengajuan sales <small id="apprPanelCount"></small></h2><div class="list" id="apprList"></div></div>
+    <div data-pc="amber" class="panel appr-panel" id="apprPanel" hidden><h2>Persetujuan pengajuan sales <small id="apprPanelCount"></small></h2><div class="list" id="apprList"></div></div>
     <div class="filters">
       <label>Periode<select id="fPeriode">
         <option value="kpi" selected>Periode KPI</option><option value="today">Hari ini</option><option value="7">7 hari terakhir</option><option value="month">Bulan ini</option><option value="30">30 hari terakhir</option><option value="all">Semua (≤ 1 tahun)</option><option value="custom">Pilih tanggal…</option>
@@ -687,8 +712,8 @@ button.kpi:hover{border-color:var(--accent)}
       <button type="button" class="kpi good" data-rk="won"><div class="k">Deal (diterima)</div><div class="v" id="kPipe">0</div><div class="s" id="kPipeS">-</div></button>
       <button type="button" class="kpi bad" data-rk="lost"><div class="k">Ditolak</div><div class="v" id="kClose">0</div><div class="s" id="kCloseS">-</div></button>
     </div>
-    <div class="panel rkdetail" id="rkDetail" hidden><h2><span id="rkTitle"></span><button class="btn sm" type="button" id="rkClose">Tutup ✕</button></h2><p class="hint" id="rkLede" style="margin:-6px 0 12px"></p><div class="list" id="rkList"></div></div>
-    <div class="panel" id="mvPanel"><h2>Pergerakan harian sales <small>urutan kunjungan, lama di klien &amp; perjalanan</small></h2>
+    <div data-pc="blue" class="panel rkdetail" id="rkDetail" hidden><h2><span id="rkTitle"></span><button class="btn sm" type="button" id="rkClose">Tutup ✕</button></h2><p class="hint" id="rkLede" style="margin:-6px 0 12px"></p><div class="list" id="rkList"></div></div>
+    <div data-pc="cyan" class="panel" id="mvPanel"><h2>Pergerakan harian sales <small>urutan kunjungan, lama di klien &amp; perjalanan</small></h2>
       <div class="inline" style="margin-top:0">
         <label class="switch" style="font-weight:600">Tanggal<input type="date" id="mvDate" style="width:auto"></label>
         <label class="switch" style="font-weight:600">Sales<select id="mvSales" style="width:auto"></select></label>
@@ -696,49 +721,49 @@ button.kpi:hover{border-color:var(--accent)}
       </div>
       <div id="mvBody" style="margin-top:12px"></div>
     </div>
-    <div class="panel" id="opPanel"><h2>Klien belum selesai per sales <small>belum Diterima / Ditolak, semua periode</small></h2>
+    <div data-pc="orange" class="panel" id="opPanel"><h2>Klien belum selesai per sales <small>belum Diterima / Ditolak, semua periode</small></h2>
       <div class="tbl"><table><thead><tr><th>Sales</th><th>Tim</th><th class="num">Belum selesai</th><th class="num">Lead</th><th class="num">Penawaran</th><th class="num">Negosiasi</th><th class="num">Nilai</th><th class="num">Follow-up terlewat</th><th class="num">&gt;14 hari tanpa kunjungan</th></tr></thead>
       <tbody id="opRows"></tbody></table></div>
       <p class="hint" style="margin:8px 0 0">Klik angka untuk melihat daftar kliennya.</p>
     </div>
-    <div class="panel" id="pmPanel"><h2>Pantau per sales <small>daftar klien &amp; kunjungan harian / bulanan</small></h2>
+    <div data-pc="blue" class="panel" id="pmPanel"><h2>Pantau per sales <small>daftar klien &amp; kunjungan harian / bulanan</small></h2>
       <div class="inline" style="margin-top:0">
         <label class="switch" style="font-weight:600">Sales<select id="pmSales" style="width:auto"></select></label>
         <label class="switch" style="font-weight:600">Lihat<select id="pmMode" style="width:auto"><option value="day">Harian</option><option value="month" selected>Bulanan</option></select></label>
         <input type="date" id="pmDay" style="width:auto"><input type="month" id="pmMonth" style="width:auto">
       </div>
-      <div class="segtabs" role="tablist" style="margin-top:12px"><button type="button" role="tab" data-pmv="klien" aria-selected="true">Daftar klien</button><button type="button" role="tab" data-pmv="kunjungan" aria-selected="false">Daftar kunjungan</button><button type="button" role="tab" data-pmv="layanan" aria-selected="false">Aktivitas layanan</button></div>
+      <div class="segtabs" role="tablist" style="margin-top:12px"><button type="button" role="tab" data-pmv="klien" aria-selected="true">Daftar klien</button><button type="button" role="tab" data-pmv="kunjungan" aria-selected="false">Daftar kunjungan</button><button type="button" role="tab" data-pmv="layanan" aria-selected="false">Aktivitas layanan</button><button type="button" role="tab" data-pmv="rencana" aria-selected="false">Rencana kunjungan <span class="tabbadge" id="pmPlanBadge" hidden></span></button></div>
       <div id="pmSum" class="pmsum"></div>
       <div class="list" id="pmList"></div>
     </div>
-    <div class="panel" id="planPanel"><h2>Rencana vs realisasi kunjungan <small>plan visit · periode mengikuti filter · rencana hari ini yang belum dikunjungi belum dihitung</small></h2>
+    <div data-pc="green" class="panel" id="planPanel"><h2>Rencana vs realisasi kunjungan <small>plan visit · periode mengikuti filter · rencana hari ini yang belum dikunjungi belum dihitung</small></h2>
       <div class="mvsum" id="planSum"></div>
       <div class="tbl"><table><thead><tr><th>Sales</th><th>Tim</th><th class="num">Rencana</th><th class="num">Terealisasi</th><th class="num">% realisasi</th><th class="num">Batal</th><th class="num">Terlewat</th><th class="num">Di luar rencana</th><th class="num">Total kunjungan</th><th class="num">% terencana</th><th></th></tr></thead><tbody id="planRows"></tbody></table></div>
       <div id="planToday" style="margin-top:12px"></div>
     </div>
-    <div class="panel lay-panel" id="layPanel"><h2>Aktivitas layanan / client service <small>terpisah dari penjualan · periode mengikuti filter</small></h2>
+    <div data-pc="purple" class="panel lay-panel" id="layPanel"><h2>Aktivitas layanan / client service <small>terpisah dari penjualan · periode mengikuti filter</small></h2>
       <div class="mvsum" id="laySum"></div>
       <div class="tbl"><table><thead><tr><th>Sales</th><th>Tim</th><th class="num">Aktivitas</th><th class="num">Total waktu</th><th class="num">Klien / pihak dilayani</th><th>Kegiatan terbanyak</th><th></th></tr></thead><tbody id="layRows"></tbody></table></div>
       <div id="layKeg" style="margin-top:12px"></div>
     </div>
-    <div class="panel"><h2>Laporan per sales <small>untuk dicetak atau disimpan sebagai PDF</small></h2>
+    <div data-pc="slate" class="panel"><h2>Laporan per sales <small>untuk dicetak atau disimpan sebagai PDF</small></h2>
       <div class="inline" style="margin-top:0"><label class="switch" style="font-weight:600">Jenis<select id="repType" style="width:auto"><option value="sales">Laporan penjualan (kinerja sales)</option><option value="lay">Laporan aktivitas layanan</option><option value="plan">Laporan rencana vs realisasi kunjungan</option></select></label>
         <label class="switch" style="font-weight:600">Sales<select id="repSales" style="width:auto"></select></label>
         <button class="btn primary" type="button" id="repBtn">Buat laporan</button>
         <span class="hint">Periode mengikuti filter di atas.</span></div></div>
     <div class="grid2">
-      <div class="panel"><h2>Target KPI tim <small id="teamKpiPer"></small></h2><div id="teamKpi"></div></div>
-      <div class="panel"><h2>Status follow-up klien <small>dari klien yang dikunjungi</small></h2><div id="fuStatus"></div></div>
+      <div data-pc="teal" class="panel"><h2>Target KPI tim <small id="teamKpiPer"></small></h2><div id="teamKpi"></div></div>
+      <div data-pc="pink" class="panel"><h2>Status follow-up klien <small>dari klien yang dikunjungi</small></h2><div id="fuStatus"></div></div>
     </div>
-    <div class="panel"><h2>Peringkat kinerja sales <small id="rankNote"></small></h2><div class="tbl"><table class="rank">
+    <div data-pc="amber" class="panel"><h2>Peringkat kinerja sales <small id="rankNote"></small></h2><div class="tbl"><table class="rank">
       <thead><tr><th>#</th><th>Sales</th><th>Tim</th><th class="num">Kunjungan</th><th class="num">Klien baru</th><th class="num">Deal</th><th class="num">Ditolak</th><th class="num">Nilai deal</th><th class="num">Tingkat deal</th><th>Pencapaian target</th></tr></thead>
       <tbody id="rankRows"></tbody></table></div></div>
     <div class="grid2">
-      <div class="panel"><h2>Status aktivitas <small>jumlah klien · nilai</small></h2><div class="funnel" id="funnel"></div></div>
-      <div class="panel"><h2>Follow-up terdekat</h2><div id="fuList"></div></div>
+      <div data-pc="cyan" class="panel"><h2>Status aktivitas <small>jumlah klien · nilai</small></h2><div class="funnel" id="funnel"></div></div>
+      <div data-pc="orange" class="panel"><h2>Follow-up terdekat</h2><div id="fuList"></div></div>
     </div>
-    <div class="panel dup-panel" id="dupPanel" hidden><h2>⚠ Peringatan duplikasi klien <small id="dupCount"></small></h2><div class="list" id="dupList"></div></div>
-    <div class="panel"><h2>Daftar klien <small id="listCount"></small></h2><div class="list" id="list"></div></div>
+    <div data-pc="red" class="panel dup-panel" id="dupPanel" hidden><h2>⚠ Peringatan duplikasi klien <small id="dupCount"></small></h2><div class="list" id="dupList"></div></div>
+    <div data-pc="lime" class="panel"><h2>Daftar klien <small id="listCount"></small></h2><div class="list" id="list"></div></div>
   </section>
 
   <!-- PENGATURAN -->
@@ -852,7 +877,7 @@ button.kpi:hover{border-color:var(--accent)}
 <div class="toast" id="toast" hidden></div>
 <div class="lightbox" id="lightbox" hidden><img id="lbImg" alt="Foto"></div>
 <script>
-const APP_VERSION="2026.11.30-q";
+const APP_VERSION="2026.12.01-r";
 const PRODUK=["Event activation","Sponsorship event","Iklan media online","Iklan radio","Konten IG / TikTok","Aktivasi komunitas","Event services / produksi","Lainnya"];
 const STATUSES=[["Lead","var(--accent)","var(--accent-soft)","Perkenalan"],["Penawaran","var(--info)","var(--info-soft)","Penawaran dikirim"],["Negosiasi","var(--warn)","var(--warn-soft)","Tawar-menawar"],["Diterima","var(--good)","var(--good-soft)","Final · deal"],["Ditolak","var(--bad)","var(--bad-soft)","Final · tidak lanjut"]];
 const ADMIN_J="Administrasi pasca-deal", LAY_J="Layanan / client service";
@@ -2064,12 +2089,32 @@ function renderPm(){
   const acts=groupActs(rows), actsP=acts.filter(x=>x.rows.some(r=>inRange(dayOf(r),a,b))), won=acts.filter(x=>!x.open&&x.status==="Diterima"&&inRange(x.closed,a,b)), lost=acts.filter(x=>!x.open&&x.status==="Ditolak"&&inRange(x.closed,a,b));
   const tot=vis.reduce((s,r)=>s+vDur(r),0);
   $("pmSum").innerHTML=sl?`<span>${day?fmtDate(a):perLabel({start:a,end:b})}</span><span>Kunjungan <b>${vis.length}</b></span><span>Klien <b>${actsP.length}</b></span><span>Waktu di klien <b>${tot?dur(tot):"-"}</b></span><span>Layanan <b>${layP.length}</b></span><span>Deal <b>${won.length}</b> (${rpShort(won.reduce((s,x)=>s+valDeal(x.latest),0))})</span><span>Ditolak <b>${lost.length}</b></span><span>Belum selesai <b>${actsP.filter(x=>x.open).length}</b></span>`:"";
+  const pl=(DASH.plans||[]).filter(p=>p.sales===sl), plR=pl.filter(p=>inRange(p.tanggal,a,b)), PS=planStats(pl,rows,a,b);
+  if(sl) $("pmSum").insertAdjacentHTML("beforeend",`<span>Rencana <b>${PS.real.length}/${PS.den}</b> terealisasi (<b style="color:${PS.pct==null?"var(--muted)":PS.pct>=80?"var(--good)":PS.pct>=60?"var(--warn)":"var(--bad)"}">${pctTxt(PS.pct)}</b>)</span><span>Di luar rencana <b>${PS.unpl.length}</b></span>`);
+  const miss=PS.late.length+PS.bat.length; $("pmPlanBadge").hidden=!(sl&&miss); $("pmPlanBadge").textContent=miss;
   document.querySelectorAll("[data-pmv]").forEach(x=>x.setAttribute("aria-selected",x.dataset.pmv===pmView));
-  $("pmList").innerHTML=!sl?'<p class="hint">Pilih sales.</p>':pmView==="klien"?(actsP.map(rkCard).join("")||`<div class="empty" style="padding:18px"><b>Tidak ada klien</b>pada periode ini.</div>`)
+  $("pmList").innerHTML=!sl?'<p class="hint">Pilih sales.</p>':pmView==="rencana"?pmPlanHtml(plR,PS,rows,day?fmtDate(a):perLabel({start:a,end:b})):pmView==="klien"?(actsP.map(rkCard).join("")||`<div class="empty" style="padding:18px"><b>Tidak ada klien</b>pada periode ini.</div>`)
     :pmView==="layanan"?(layP.map(visitItem).join("")||`<div class="empty" style="padding:18px"><b>Tidak ada aktivitas layanan</b>pada periode ini.</div>`)
     :(vis.map(visitItem).join("")||`<div class="empty" style="padding:18px"><b>Tidak ada kunjungan</b>pada periode ini.</div>`);
 }
 ["pmSales","pmMode","pmDay","pmMonth"].forEach(id=>$(id).addEventListener("change",renderPm));
+function pmPlanHtml(plR,PS,rows,per){ const t=today(), col=v=>v==null?"var(--muted)":v>=80?"var(--good)":v>=60?"var(--warn)":"var(--bad)";
+  const head=`<div class="plhead"><div><div class="hint">Realisasi rencana · ${esc(per)}</div><div class="big" style="color:${col(PS.pct)}">${pctTxt(PS.pct)}</div></div>
+    <div class="pbar" title="${pctTxt(PS.pct)}"><i style="width:${PS.pct||0}%;background:${col(PS.pct)}"></i></div>
+    <div style="font-size:13px;display:flex;flex-direction:column;gap:2px"><span><b>${PS.real.length}</b> dari <b>${PS.den}</b> rencana terealisasi${PS.pendToday.length?` · ${PS.pendToday.length} hari ini belum`:""}</span>
+      <span style="color:var(--bad)"><b>${PS.late.length}</b> tidak dikunjungi (terlewat) · <span style="color:var(--warn)"><b>${PS.bat.length}</b> dibatalkan</span></span>
+      <span>Kunjungan: <b>${PS.vis.length}</b> · terencana <b>${PS.planned.length}</b> (${pctTxt(PS.pctPlanned)}) · di luar rencana <b>${PS.unpl.length}</b></span></div></div>
+    <div class="pllegend"><span><i style="background:var(--good)"></i>Terealisasi</span><span><i style="background:var(--bad)"></i>Tidak terealisasi (terlewat)</span><span><i style="background:var(--warn)"></i>Dibatalkan</span><span><i style="background:var(--accent)"></i>Belum jatuh tempo / hari ini</span><span><i style="background:var(--orange)"></i>Kunjungan di luar rencana</span></div>`;
+  const list=plR.slice().sort((x,y)=>y.tanggal.localeCompare(x.tanggal)||(x.jam||"99").localeCompare(y.jam||"99")).map(p=>{ const st=planSt(p), r=p.realisasiId?rows.find(x=>x.id===p.realisasiId):null;
+    const lbl={Terealisasi:"Terealisasi",Terlewat:"Tidak terealisasi",Batal:"Dibatalkan",Rencana:p.tanggal===t?"Hari ini · belum dikunjungi":"Akan datang"}[st];
+    return `<div class="plrow s-${st}"><div class="top"><b>${fmtDate(p.tanggal)}${p.jam?" · "+esc(p.jam):""} · ${esc(p.klien)}</b><span class="pill ptipe">${esc(p.tipe||"Klien baru")}</span><span class="pill pst-${st}">${lbl}</span></div>
+      <div class="hint" style="margin-top:2px">${[p.tujuan&&"Tujuan: "+esc(p.tujuan),p.lokasi&&esc(p.lokasi)].filter(Boolean).join(" · ")||"&nbsp;"}</div>
+      ${st==="Terealisasi"?`<div style="margin-top:4px;color:var(--good);font-size:13px">Dikunjungi ${r?fmtDate(r.tanggal)+(r.checkIn?" · check-in "+hm(r.checkIn.at):"")+(r.checkOut?" – "+hm(r.checkOut.at):"")+" · "+esc(r.jenis||"")+(r.status?" · hasil "+esc(normSt(r.status)):""):p.realisasiAt?dt(p.realisasiAt):""}</div>`:""}
+      ${st==="Batal"?`<div style="margin-top:4px;color:var(--warn);font-size:13px">Alasan batal: ${esc(p.alasanBatal||"-")}</div>`:""}
+      ${st==="Terlewat"?`<div style="margin-top:4px;color:var(--bad);font-size:13px;font-weight:600">Tidak ada kunjungan ke klien ini pada tanggal rencana.</div>`:""}</div>`; }).join("");
+  const un=PS.unpl.slice().sort((x,y)=>(y.tanggal||"").localeCompare(x.tanggal||"")).map(r=>`<div class="plrow s-Luar"><div class="top"><b>${fmtDate(r.tanggal)}${r.checkIn?" · "+hm(r.checkIn.at):""} · ${esc(r.klien)}</b><span class="pill" style="background:color-mix(in srgb,var(--orange) 15%,transparent);color:var(--orange)">Di luar rencana</span>${stPill(normSt(r.status))}</div><div class="hint" style="margin-top:2px">${esc(r.jenis||"")}${r.hasil?" · "+esc(r.hasil):""}</div></div>`).join("");
+  return head+(list?`<h3 class="sec" style="margin:4px 0 8px">Rencana kunjungan (${plR.length})</h3><div class="list">${list}</div>`:`<div class="empty" style="padding:18px"><b>Tidak ada rencana kunjungan</b>pada periode ini.</div>`)
+    +(un?`<h3 class="sec" style="margin:16px 0 8px;color:var(--orange)">Kunjungan di luar rencana (${PS.unpl.length})</h3><div class="list">${un}</div>`:""); }
 document.querySelectorAll("[data-pmv]").forEach(b=>b.onclick=()=>{ pmView=b.dataset.pmv; renderPm(); });
 ["pmList","mvBody"].forEach(id=>$(id).addEventListener("click",e=>{ const d=e.target.closest("[data-rdel]"); if(d) return delReport(d.dataset.rdel,d); const b=e.target.closest("[data-foto]"); if(b) showFoto(b); }));
 function renderMonitor(){ const ns=salesNames();
